@@ -1,0 +1,25 @@
+# stress | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+fenced   MXFP8 tile 128 x 128, 2048 x 2560 x 4096, quiet            12416 replays,     0 wrong, 0 wrong words
+fenced   MXFP8 tile 128 x 128, 2048 x 2560 x 4096, beside a stream   9088 replays,     0 wrong, 0 wrong words
+fenced   MXFP8 tile 256 x 128, 2048 x 2560 x 4096, quiet            13440 replays,     0 wrong, 0 wrong words
+fenced   MXFP8 tile 256 x 128, 2048 x 2560 x 4096, beside a stream   9344 replays,     0 wrong, 0 wrong words
+fenced   NVFP4 tile 128 x 128, 2048 x 2560 x 8192, quiet            12544 replays,     0 wrong, 0 wrong words
+fenced   NVFP4 tile 128 x 128, 2048 x 2560 x 8192, beside a stream   8960 replays,     0 wrong, 0 wrong words
+fenced   NVFP4 tile 256 x 128, 2048 x 2560 x 8192, quiet            13696 replays,     0 wrong, 0 wrong words
+fenced   NVFP4 tile 256 x 128, 2048 x 2560 x 8192, beside a stream   9600 replays,     0 wrong, 0 wrong words
+fenced   BF16  tile 128 x 128, 2048 x 2560 x 2048, quiet             9216 replays,     0 wrong, 0 wrong words
+fenced   BF16  tile 128 x 128, 2048 x 2560 x 2048, beside a stream   7296 replays,     0 wrong, 0 wrong words
+fenced   W4A16 tile 128 x 128, 2048 x 2560 x 2048, quiet             9600 replays,     0 wrong, 0 wrong words
+fenced   W4A16 tile 128 x 128, 2048 x 2560 x 2048, beside a stream   7552 replays,     0 wrong, 0 wrong words
+NO FENCE MXFP8 tile 128 x 128, 2048 x 2560 x 4096, quiet            12544 replays,     0 wrong, 0 wrong words
+NO FENCE MXFP8 tile 128 x 128, 2048 x 2560 x 4096, beside a stream   9088 replays,     0 wrong, 0 wrong words
+NO FENCE MXFP8 tile 256 x 128, 2048 x 2560 x 4096, quiet            13312 replays,     0 wrong, 0 wrong words
+NO FENCE MXFP8 tile 256 x 128, 2048 x 2560 x 4096, beside a stream   9472 replays,     0 wrong, 0 wrong words
+NO FENCE NVFP4 tile 128 x 128, 2048 x 2560 x 8192, quiet            12288 replays,   581 wrong, 67701 wrong words
+NO FENCE NVFP4 tile 128 x 128, 2048 x 2560 x 8192, beside a stream   8960 replays,   114 wrong, 17226 wrong words
+NO FENCE NVFP4 tile 256 x 128, 2048 x 2560 x 8192, quiet            13696 replays,     0 wrong, 0 wrong words
+NO FENCE NVFP4 tile 256 x 128, 2048 x 2560 x 8192, beside a stream   9472 replays,     0 wrong, 0 wrong words
+NO FENCE BF16  tile 128 x 128, 2048 x 2560 x 2048, quiet             9088 replays,     3 wrong, 128 wrong words
+NO FENCE BF16  tile 128 x 128, 2048 x 2560 x 2048, beside a stream   7296 replays,    33 wrong, 3519 wrong words
+NO FENCE W4A16 tile 128 x 128, 2048 x 2560 x 2048, quiet             9600 replays,     0 wrong, 0 wrong words
+NO FENCE W4A16 tile 128 x 128, 2048 x 2560 x 2048, beside a stream   7552 replays,     0 wrong, 0 wrong words

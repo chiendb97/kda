@@ -1,0 +1,231 @@
+# tma_sweep | NVIDIA GeForce RTX 5090 sm_120, 170 SMs, L2 100663296 B
+control form=bulk wrong tile: 4096 mismatched words, 16384 of 16384 tiles checked -> caught
+control form=bulk swapped tiles: 8192 mismatched words, 16384 of 16384 tiles checked -> caught
+control form=bulk omitted tile: 0 mismatched words, 16383 of 16384 tiles checked -> caught
+control form=tensor wrong tile: 4096 mismatched words, 16384 of 16384 tiles checked -> caught
+control form=tensor swapped tiles: 8192 mismatched words, 16384 of 16384 tiles checked -> caught
+control form=tensor omitted tile: 0 mismatched words, 16383 of 16384 tiles checked -> caught
+## grid: 2 GiB, order ilv, elect issue, 1 CTA per SM, every copy size x bytes in flight per SM
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages=  8 inflight=  8192 bytes= 2147483648 best=1.65 med=1.65 TB/s mhz=2944 copies_per_us_per_sm=9.5 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 16 inflight= 16384 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2890 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 32 inflight= 32768 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2915 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 48 inflight= 49152 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2931 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2945 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 96 inflight= 98304 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2945 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages=  4 inflight=  8192 bytes= 2147483648 best=1.67 med=1.67 TB/s mhz=2945 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages=  8 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2944 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 16 inflight= 32768 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2939 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 24 inflight= 49152 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2931 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 48 inflight= 98304 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2929 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  2 inflight=  8192 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2936 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  4 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2936 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  8 inflight= 32768 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2936 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 12 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 24 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2930 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  2 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2928 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  4 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2928 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  6 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2928 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2929 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages= 12 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  2 inflight= 32768 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  3 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  6 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 32768 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.3 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 32768 stages=  3 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.3 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages=  8 inflight=  8192 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2932 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 16 inflight= 16384 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2931 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 32 inflight= 32768 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2931 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 48 inflight= 49152 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2931 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2932 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 96 inflight= 98304 bytes= 2147483648 best=1.20 med=1.20 TB/s mhz=2931 copies_per_us_per_sm=6.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages=  4 inflight=  8192 bytes= 2147483648 best=1.62 med=1.61 TB/s mhz=2931 copies_per_us_per_sm=4.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages=  8 inflight= 16384 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 16 inflight= 32768 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 24 inflight= 49152 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 48 inflight= 98304 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  2 inflight=  8192 bytes= 2147483648 best=1.63 med=1.62 TB/s mhz=2932 copies_per_us_per_sm=2.3 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  4 inflight= 16384 bytes= 2147483648 best=1.70 med=1.69 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  8 inflight= 32768 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 12 inflight= 49152 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2931 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 24 inflight= 98304 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  2 inflight= 16384 bytes= 2147483648 best=1.70 med=1.69 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  4 inflight= 32768 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  6 inflight= 49152 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  8192 stages= 12 inflight= 98304 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  2 inflight= 32768 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  3 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  6 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 32768 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2939 copies_per_us_per_sm=0.3 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 32768 stages=  3 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.3 check=PASS
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages=  8 inflight=  8192 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 16 inflight= 16384 bytes= 2147483648 best=1.71 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 32 inflight= 32768 bytes= 2147483648 best=1.71 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 48 inflight= 49152 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 96 inflight= 98304 bytes= 2147483648 best=1.70 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=9.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages=  4 inflight=  8192 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2932 copies_per_us_per_sm=4.8 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages=  8 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 16 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 24 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 48 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  2 inflight=  8192 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2935 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  4 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages=  8 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 12 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 24 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  2 inflight= 16384 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  4 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  6 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages= 12 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  2 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  3 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  6 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 32768 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 32768 stages=  3 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages=  8 inflight=  8192 bytes= 2147483648 best=1.28 med=1.28 TB/s mhz=2932 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 16 inflight= 16384 bytes= 2147483648 best=1.27 med=1.27 TB/s mhz=2931 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 32 inflight= 32768 bytes= 2147483648 best=1.27 med=1.27 TB/s mhz=2931 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 48 inflight= 49152 bytes= 2147483648 best=1.27 med=1.27 TB/s mhz=2931 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.27 med=1.27 TB/s mhz=2932 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  1024 stages= 96 inflight= 98304 bytes= 2147483648 best=1.27 med=1.27 TB/s mhz=2932 copies_per_us_per_sm=7.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages=  4 inflight=  8192 bytes= 2147483648 best=1.67 med=1.67 TB/s mhz=2931 copies_per_us_per_sm=4.8 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages=  8 inflight= 16384 bytes= 2147483648 best=1.69 med=1.68 TB/s mhz=2932 copies_per_us_per_sm=4.8 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 16 inflight= 32768 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 24 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2931 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  2048 stages= 48 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  2 inflight=  8192 bytes= 2147483648 best=1.68 med=1.67 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  4 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages=  8 inflight= 32768 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 12 inflight= 49152 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 24 inflight= 98304 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  2 inflight= 16384 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  4 inflight= 32768 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  6 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages= 12 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  2 inflight= 32768 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  3 inflight= 49152 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  6 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 32768 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.3 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 32768 stages=  3 inflight= 98304 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.3 check=PASS box_bytes=128 swizzle=128B
+## issue: 2 GiB, order ilv, cons none, 64 KB in flight per SM: lane-0 vs elect issue, CTAs per SM
+form=bulk   cons=none order=ilv issue=lane0 cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2934 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=2 copy=  1024 stages= 32 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=9.8 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=4 copy=  1024 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=9.8 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=2 copy=  1024 stages= 32 inflight= 65536 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2931 copies_per_us_per_sm=9.7 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=4 copy=  1024 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2930 copies_per_us_per_sm=9.8 check=PASS
+form=bulk   cons=none order=ilv issue=lane0 cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=2 copy=  2048 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=4 copy=  2048 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=2 copy=  2048 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=4 copy=  2048 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2931 copies_per_us_per_sm=4.9 check=PASS
+form=bulk   cons=none order=ilv issue=lane0 cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=2 copy=  4096 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=4 copy=  4096 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=2 copy=  4096 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=4 copy=  4096 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=none order=ilv issue=lane0 cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=2 copy=  8192 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=4 copy=  8192 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=2 copy=  8192 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=4 copy=  8192 stages=  2 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2932 copies_per_us_per_sm=1.2 check=PASS
+form=bulk   cons=none order=ilv issue=lane0 cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=2 copy= 16384 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=none order=ilv issue=elect cps=4 copy= 16384 stages=  1 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=2 copy= 16384 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=4 copy= 16384 stages=  1 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS
+form=tensor cons=none order=ilv issue=lane0 cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2934 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  1024 stages= 64 inflight= 65536 bytes= 2147483648 best=1.71 med=1.69 TB/s mhz=2934 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=2 copy=  1024 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.69 TB/s mhz=2934 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=4 copy=  1024 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.68 TB/s mhz=2933 copies_per_us_per_sm=9.7 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=2 copy=  1024 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=9.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=4 copy=  1024 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.70 TB/s mhz=2934 copies_per_us_per_sm=9.8 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=lane0 cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  2048 stages= 32 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=2 copy=  2048 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=4 copy=  2048 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=2 copy=  2048 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2932 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=4 copy=  2048 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2931 copies_per_us_per_sm=4.9 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=lane0 cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=2 copy=  4096 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=4 copy=  4096 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=2 copy=  4096 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=4 copy=  4096 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2931 copies_per_us_per_sm=2.5 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=lane0 cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=2 copy=  8192 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2937 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=4 copy=  8192 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=2 copy=  8192 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=4 copy=  8192 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=lane0 cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=2 copy= 16384 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2936 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=ilv issue=elect cps=4 copy= 16384 stages=  1 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2941 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=2 copy= 16384 stages=  2 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=4 copy= 16384 stages=  1 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+## length: copy 16 KB, 64 KB in flight, order ilv, cons read
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=   33554432 best=1.65 med=1.63 TB/s mhz=2929 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=  134217728 best=1.69 med=1.69 TB/s mhz=2933 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=  536870912 best=1.70 med=1.70 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 8589934592 best=1.71 med=1.71 TB/s mhz=2902 copies_per_us_per_sm=0.6 check=PASS
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=   33554432 best=1.62 med=1.61 TB/s mhz=2860 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=  134217728 best=1.68 med=1.68 TB/s mhz=2860 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes=  536870912 best=1.70 med=1.70 TB/s mhz=2865 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2915 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 8589934592 best=1.71 med=1.71 TB/s mhz=2905 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+## order: 2 GiB, 64 KB in flight, cons read
+form=bulk   cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2874 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=blk issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2897 copies_per_us_per_sm=2.4 check=PASS
+form=bulk   cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2926 copies_per_us_per_sm=0.6 check=PASS
+form=bulk   cons=read order=blk issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=blk issue=elect cps=1 copy=  4096 stages= 16 inflight= 65536 bytes= 2147483648 best=1.69 med=1.69 TB/s mhz=2933 copies_per_us_per_sm=2.4 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=blk issue=elect cps=1 copy= 16384 stages=  4 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=0.6 check=PASS box_bytes=128 swizzle=128B
+## swizzle: tensor form, 8 KB tiles, 64 KB in flight per SM, 2 GiB: box width x swizzle x order
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=none
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2934 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=none
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2933 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=none
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2879 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=32B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2861 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=64B
+form=tensor cons=none order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2855 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.67 med=1.67 TB/s mhz=2914 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=none
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2927 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=none
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2924 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=none
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2874 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=32B
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2806 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=64B
+form=tensor cons=none order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.67 med=1.67 TB/s mhz=2840 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2874 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=none
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2935 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=none
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2931 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=none
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.68 med=1.68 TB/s mhz=2894 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=32B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2806 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=64B
+form=tensor cons=read order=ilv issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.71 med=1.71 TB/s mhz=2840 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.67 med=1.66 TB/s mhz=2879 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=none
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2909 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=none
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2931 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=none
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.70 TB/s mhz=2878 copies_per_us_per_sm=1.2 check=PASS box_bytes=32 swizzle=32B
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.70 med=1.69 TB/s mhz=2839 copies_per_us_per_sm=1.2 check=PASS box_bytes=64 swizzle=64B
+form=tensor cons=read order=blk issue=elect cps=1 copy=  8192 stages=  8 inflight= 65536 bytes= 2147483648 best=1.66 med=1.66 TB/s mhz=2792 copies_per_us_per_sm=1.2 check=PASS box_bytes=128 swizzle=128B
+done

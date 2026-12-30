@@ -1,0 +1,20 @@
+# latency | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+chase     0.02 MB:     59 cycles =    20 ns
+chase     0.06 MB:    120 cycles =    41 ns
+chase     1.00 MB:    365 cycles =   124 ns
+chase     8.00 MB:    366 cycles =   124 ns
+chase    64.00 MB:    365 cycles =   124 ns
+chase  1024.00 MB:    654 cycles =   222 ns
+chase  8192.00 MB:    655 cycles =   222 ns
+bar.sync                        1 warps    15.2  2 warps    17.2  4 warps    21.2  8 warps    29.2 16 warps    45.2 32 warps    77.2  cycles
+shfl.sync                       1 warps    41.9  cycles
+vote.ballot + popc              1 warps    43.1  cycles
+redux.sync.add.s32              1 warps    45.4  cycles
+elect.sync                      1 warps     9.4  cycles
+atom.shared.add                 1 warps    96.5  cycles
+atom.global.add relaxed         1 warps   425.0  cycles
+atom.global.add acq_rel.gpu     1 warps   957.4  cycles
+atom.global.cas relaxed         1 warps   401.7  cycles
+st.shared + ld.shared           1 warps    33.0  cycles
+fence.acq_rel.gpu               1 warps   286.9  cycles
+SM clock 2949 MHz before, 2948 MHz after

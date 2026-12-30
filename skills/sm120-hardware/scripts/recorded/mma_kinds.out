@@ -1,0 +1,59 @@
+# mma_kinds | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+check f16                    K=16  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 1.4e-07
+check bf16                   K=16  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 5.1e-08
+check tf32                   K= 8  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 1.6e-07
+check e4m3 (f32 acc)         K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check e4m3 (f16 acc)         K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 3.8e-04
+check e5m2                   K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check f8f6f4 e4m3 x e2m3     K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check f8f6f4 e2m1 x e2m1     K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check mxf8f6f4 e4m3 x e4m3   K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check mxf8f6f4 e4m3 x e2m1   K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check mxf8f6f4 e4m3 x e3m2   K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 5.1e-08
+check mxf8f6f4 e3m2 x e3m2   K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 7.1e-08
+check mxf4 2X ue8m0          K=64  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check mxf4nvf4 4X ue4m3      K=64  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check mxf4nvf4 4X ue8m0      K=64  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check s8                     K=32  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check u4                     K=64  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 0.0e+00
+check f16 (f16 acc)          K=16  PASS  wrong elements 0 of 131072, worst |error| / sum|a b| = 4.9e-04
+map   mxf8f6f4 1X ue8m0            byte,thread A {0,0} B {0,0}:  24 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf8f6f4 1X ue8m0            byte,thread A {1,1} B {2,1}:  24 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf8f6f4 1X ue8m0            byte,thread A {2,0} B {1,2}:  24 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf8f6f4 1X ue8m0            byte,thread A {3,1} B {3,3}:  24 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4 2X ue8m0                byte,thread A {0,0} B {0,0}:  48 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4 2X ue8m0                byte,thread A {2,1} B {2,1}:  48 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4 2X ue8m0                byte,thread A {0,1} B {2,2}:  48 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4 2X ue8m0                byte,thread A {2,0} B {0,3}:  48 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4nvf4 4X ue4m3            byte,thread A {0,0} B {0,0}:  96 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4nvf4 4X ue4m3            byte,thread A {0,1} B {0,1}:  96 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4nvf4 4X ue4m3            byte,thread A {0,0} B {0,2}:  96 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+map   mxf4nvf4 4X ue4m3            byte,thread A {0,1} B {0,3}:  96 of 256 (lane, byte) pairs feed the MMA; formula holds for every element
+rate  f16                    K=16  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.30   8.00   8.00   8.00   8.00 |   256 MAC/clk/SM | GPU  254.7 TFLOPS at 2929 MHz
+rate  bf16                   K=16  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.30   8.07   7.99   8.00   8.00 |   256 MAC/clk/SM | GPU  253.8 TFLOPS at 2919 MHz
+rate  tf32                   K= 8  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.32   8.08   7.99   8.00   8.00 |   128 MAC/clk/SM | GPU  127.4 TFLOPS at 2930 MHz
+rate  e4m3 (f32 acc)         K=32  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.31   8.08   8.00   8.00   8.00 |   512 MAC/clk/SM | GPU  504.3 TFLOPS at 2900 MHz
+rate  e4m3 (f16 acc)         K=32  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  16.81   4.20   4.00   4.00   4.00 |  1024 MAC/clk/SM | GPU 1000.6 TFLOPS at 2874 MHz
+rate  e5m2                   K=32  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.31   8.07   8.01   8.00   8.00 |   512 MAC/clk/SM | GPU  501.7 TFLOPS at 2885 MHz
+rate  f8f6f4 e4m3 x e2m3     K=32  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.31   8.07   8.00   8.00   8.00 |   512 MAC/clk/SM | GPU  501.8 TFLOPS at 2885 MHz
+rate  f8f6f4 e2m1 x e2m1     K=32  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.31   8.07   8.00   8.00   8.00 |   512 MAC/clk/SM | GPU  504.4 TFLOPS at 2901 MHz
+rate  mxf8f6f4 e4m3 x e4m3   K=32  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.31   4.00   4.00   4.02 |  1024 MAC/clk/SM | GPU  972.9 TFLOPS at 2798 MHz
+rate  mxf8f6f4 e4m3 x e2m1   K=32  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.31   4.01   4.00   4.01 |  1024 MAC/clk/SM | GPU  947.8 TFLOPS at 2726 MHz
+rate  mxf8f6f4 e4m3 x e3m2   K=32  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.31   4.00   4.00   4.01 |  1023 MAC/clk/SM | GPU  949.3 TFLOPS at 2730 MHz
+rate  mxf8f6f4 e3m2 x e3m2   K=32  latency  34.4 | cycles per MMA per SM, warps 1/4/8/16/32:  32.53   8.13   8.01   8.00   8.00 |   512 MAC/clk/SM | GPU  501.9 TFLOPS at 2885 MHz
+rate  mxf4 2X ue8m0          K=64  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.31   4.00   4.00   4.02 |  2047 MAC/clk/SM | GPU 2003.3 TFLOPS at 2881 MHz
+rate  mxf4nvf4 4X ue4m3      K=64  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.30   4.00   4.00   4.01 |  2049 MAC/clk/SM | GPU 2003.3 TFLOPS at 2881 MHz
+rate  mxf4nvf4 4X ue8m0      K=64  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  17.25   4.31   4.00   4.00   4.02 |  2049 MAC/clk/SM | GPU 1984.1 TFLOPS at 2853 MHz
+rate  s8                     K=32  latency  27.0 | cycles per MMA per SM, warps 1/4/8/16/32:  16.69   4.16   4.03   4.02   4.02 |  1020 MAC/clk/SM | GPU  999.8 TOPS   at 2883 MHz
+rate  u4                     K=64  latency 136.5 | cycles per MMA per SM, warps 1/4/8/16/32: 163.52  40.89  23.19  16.78  16.01 |   512 MAC/clk/SM | GPU  478.4 TOPS   at 2884 MHz
+rate  f16 (f16 acc)          K=16  latency  29.0 | cycles per MMA per SM, warps 1/4/8/16/32:  16.81   4.20   3.99   4.00   4.00 |   513 MAC/clk/SM | GPU  495.0 TFLOPS at 2844 MHz
+pairs f8f6f4    A = e4m3, B = e4m3 e5m2 e3m2 e2m3 e2m1:  8.00  8.00  8.00  8.00  8.00  cycles per MMA per SM
+pairs f8f6f4    A = e5m2, B = e4m3 e5m2 e3m2 e2m3 e2m1:  8.00  8.00  8.00  8.00  8.01  cycles per MMA per SM
+pairs f8f6f4    A = e3m2, B = e4m3 e5m2 e3m2 e2m3 e2m1:  8.01  8.00  8.00  8.00  8.00  cycles per MMA per SM
+pairs f8f6f4    A = e2m3, B = e4m3 e5m2 e3m2 e2m3 e2m1:  8.00  8.00  8.00  8.00  8.00  cycles per MMA per SM
+pairs f8f6f4    A = e2m1, B = e4m3 e5m2 e3m2 e2m3 e2m1:  8.00  8.00  8.00  8.00  8.00  cycles per MMA per SM
+pairs mxf8f6f4  A = e4m3, B = e4m3 e5m2 e3m2 e2m3 e2m1:  4.00  4.00  4.00  4.00  4.00  cycles per MMA per SM
+pairs mxf8f6f4  A = e5m2, B = e4m3 e5m2 e3m2 e2m3 e2m1:  4.00  4.00  4.00  4.00  4.00  cycles per MMA per SM
+pairs mxf8f6f4  A = e3m2, B = e4m3 e5m2 e3m2 e2m3 e2m1:  4.00  4.00  8.00  8.01  8.01  cycles per MMA per SM
+pairs mxf8f6f4  A = e2m3, B = e4m3 e5m2 e3m2 e2m3 e2m1:  4.00  4.00  8.01  8.01  8.01  cycles per MMA per SM
+pairs mxf8f6f4  A = e2m1, B = e4m3 e5m2 e3m2 e2m3 e2m1:  4.00  4.00  8.00  8.01  8.00  cycles per MMA per SM

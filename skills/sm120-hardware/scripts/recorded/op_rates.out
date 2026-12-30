@@ -1,0 +1,44 @@
+# op_rates | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+op  0    117.1 lane ops/clk/SM  latency   6.0  add.ftz.f32 %0, %0, %1;
+op  1    117.1 lane ops/clk/SM  latency   6.0  mul.ftz.f32 %0, %0, %1;
+op  2    117.1 lane ops/clk/SM  latency   6.0  fma.rn.ftz.f32 %0, %0, %2, %1;
+op  3    117.1 lane ops/clk/SM  latency   6.0  max.ftz.f32 %0, %0, %1;
+op  4     16.0 lane ops/clk/SM  latency  18.0  ex2.approx.ftz.f32 %0, %0;
+op  5     16.0 lane ops/clk/SM  latency  18.0  rsqrt.approx.ftz.f32 %0, %0;
+op  6     16.0 lane ops/clk/SM  latency  18.0  lg2.approx.ftz.f32 %0, %0;
+op  7     15.9 lane ops/clk/SM  latency  22.5  sin.approx.ftz.f32 %0, %0;
+op  8     16.0 lane ops/clk/SM  latency  18.0  tanh.approx.f32 %0, %0;
+op 10     64.0 lane ops/clk/SM  latency   6.0  cvt.rn.bf16x2.f32 %0, %1, %2;
+op 20    117.0 lane ops/clk/SM  latency   7.2  add.u32 %0, %0, %1;
+op 21     64.0 lane ops/clk/SM  latency   6.5  mad.lo.u32 %0, %0, %2, %1;
+op 22     64.0 lane ops/clk/SM  latency   6.5  lop3.b32 %0, %0, %1, %2, 0xe8;
+op 23     63.8 lane ops/clk/SM  latency   6.5  shf.l.wrap.b32 %0, %0, %1, 7;
+op 24     64.0 lane ops/clk/SM  latency   6.5  prmt.b32 %0, %0, %1, 0x6152;
+op 25     16.0 lane ops/clk/SM  latency  18.0  popc.b32 %0, %0;
+op 26     63.8 lane ops/clk/SM  latency   6.0  fma.rn.bf16x2 %0, %0, %2, %1;
+op 27     63.9 lane ops/clk/SM  latency   6.0  fma.rn.f16x2 %0, %0, %2, %1;
+op 28    117.0 lane ops/clk/SM  latency   7.2  add.sat.u8x4 %0, %0, %1;
+op 29     63.9 lane ops/clk/SM  latency   6.5  mul.lo.u32 %0, %0, %1;
+op 33     52.0 lane ops/clk/SM  latency  11.5  mad24.lo.u32 %0, %0, %2, %1;
+op 34     25.4 lane ops/clk/SM  latency  11.8  mad.hi.u32 %0, %0, %2, %1;
+op 35     24.2 lane ops/clk/SM  latency  22.5  vabsdiff4.u32.u32.u32.add %0, %0, %1, %2;
+op 30     16.0 lane ops/clk/SM  latency  31.0  shfl.sync.bfly.b32 %0, %0, 1, -1, -1;
+op 31     63.9 lane ops/clk/SM  latency   6.5  { .reg .b16 h; cvt.u16.u32 h, %0; cvt.rn.bf16x2.e4m3x2 %0, h; }
+op 32     32.0 lane ops/clk/SM  latency  10.2  { .reg .b16 h; cvt.rp.satfinite.ue8m0x2.bf16x2 h, %0; cvt.u32.u16 %0, h; }
+op 36     64.0 lane ops/clk/SM  latency   6.5  { .reg .b8 q; cvt.u8.u32 q, %0; cvt.rn.bf16x2.e2m1x2 %0, q; }
+op 37     63.2 lane ops/clk/SM  latency   6.0  { .reg .b8 q; .reg .b16 s; cvt.u8.u32 q, %0; cvt.u16.u32 s, %2; cvt.rn.scaled::n2::ue8m0.bf16x2.e2m1x2 %0, q, s; }
+op 38     62.6 lane ops/clk/SM  latency   6.0  { .reg .b16 h, s; cvt.u16.u32 h, %0; cvt.u16.u32 s, %2; cvt.rn.scaled::n2::ue8m0.bf16x2.e4m3x2 %0, h, s; }
+op 39     32.1 lane ops/clk/SM  latency  10.2  { .reg .b8 q; cvt.rn.satfinite.e2m1x2.bf16x2 q, %0; cvt.u32.u8 %0, q; }
+op 41     32.0 lane ops/clk/SM  latency  10.2  { .reg .b16 h; cvt.rn.satfinite.e4m3x2.bf16x2 h, %0; cvt.u32.u16 %0, h; }
+op 42     63.9 lane ops/clk/SM  latency   6.5  mul.rn.bf16x2 %0, %0, %1;
+op 43     32.0 lane ops/clk/SM  latency  10.2  { .reg .b16 h; cvt.rn.satfinite.e4m3x2.f32 h, %0, %1; cvt.u32.u16 %0, h; }
+op 44     32.0 lane ops/clk/SM  latency  10.2  { .reg .b8 q; cvt.rn.satfinite.e2m1x2.f32 q, %0, %1; cvt.u32.u8 %0, q; }
+op 45     32.0 lane ops/clk/SM  latency  10.2  { .reg .b16 h; cvt.rp.satfinite.ue8m0x2.f32 h, %0, %1; cvt.u32.u16 %0, h; }
+op 46     63.9 lane ops/clk/SM  latency   6.5  { .reg .b16 h; cvt.u16.u32 h, %0; cvt.rn.bf16x2.s2f6x2 %0, h; }
+op 47     62.6 lane ops/clk/SM  latency   6.0  { .reg .b16 h, s; cvt.u16.u32 h, %0; cvt.u16.u32 s, %2; cvt.rn.scaled::n2::ue8m0.bf16x2.s2f6x2 %0, h, s; }
+op 48     32.1 lane ops/clk/SM  latency  10.2  { .reg .b16 h; cvt.rn.satfinite.s2f6x2.bf16x2 h, %0; cvt.u32.u16 %0, h; }
+op 40      2.0 lane ops/clk/SM  latency  62.0  fma.rn.f64 %0, %0, %2, %1;
+op 50     50.5 lane ops/clk/SM  latency   6.2  add.rn.f32x2 %0, %0, %1;
+op 51     50.6 lane ops/clk/SM  latency   6.2  mul.rn.f32x2 %0, %0, %1;
+op 52     39.0 lane ops/clk/SM  latency   6.2  fma.rn.f32x2 %0, %0, %2, %1;
+ops 50-52 do two FP32 operations per lane instruction

@@ -1,0 +1,16 @@
+# ncu 2026.1.0 on GB202 (RTX 5090), SM clock locked by ncu: tensor metrics of ../examples/gemm.cu, 4352 x 5120 x K, BF16 output
+# ncu --kernel-name-base demangled --kernel-name 'regex:gemm<...' --filter-mode per-launch-config --launch-count 1 --metrics <below> --csv ./gemm
+# Without --kernel-name-base demangled, kernels that differ only in template arguments counted as one and some were skipped.
+# bf16: sm__ops_path_tensor_op_hmma_src_bf16_dst_fp32_sparsity_off.sum and .sum.pct_of_peak_sustained_elapsed
+# fp8: sm__ops_path_tensor_src_fp8_dst_fp32_sparsity_off.sum and .sum.pct_of_peak_sustained_elapsed
+# fp4: sm__ops_path_tensor_src_fp4_dst_fp32_sparsity_off.sum and .sum.pct_of_peak_sustained_elapsed
+# pipe: sm__inst_executed_pipe_tensor_subpipe_hmma.avg.pct_of_peak_sustained_elapsed   (100 % = one instruction per 4 cycles per SM)
+# DRAM: dram__bytes_op_read.sum
+BF16                            tile 128 x 128  bf16 1.8254e+11 FLOP =  98.2 % of peak   pipe 49.1 %   DRAM read 77.7 MB
+FP8, plain e4m3 MMA             tile 128 x 128  fp8  3.6507e+11 FLOP =  98.2 % of peak   pipe 49.1 %   DRAM read 77.6 MB
+FP8, mxf8f6f4 with unit scales  tile 128 x 128  fp8  3.6507e+11 FLOP = 176.5 % of peak   pipe 88.3 %   DRAM read 77.6 MB
+FP8, mxf8f6f4 with unit scales  tile 256 x 128  fp8  3.6507e+11 FLOP = 186.3 % of peak   pipe 93.2 %   DRAM read 77.6 MB
+MXFP8                           tile 128 x 128  fp8  3.6507e+11 FLOP = 172.2 % of peak   pipe 86.1 %   DRAM read 80.1 MB
+MXFP8                           tile 256 x 128  fp8  3.6507e+11 FLOP = 183.8 % of peak   pipe 91.9 %   DRAM read 80.1 MB
+NVFP4                           tile 128 x 128  fp4  7.3014e+11 FLOP =  87.5 % of peak   pipe 87.5 %   DRAM read 87.3 MB
+NVFP4                           tile 256 x 128  fp4  7.3014e+11 FLOP =  92.0 % of peak   pipe 92.0 %   DRAM read 87.4 MB

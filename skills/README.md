@@ -1,6 +1,6 @@
 # Kernel skills
 
-KDA ships three skills. The [launcher](../launcher/README.md) reads the target
+KDA ships four skills. The [launcher](../launcher/README.md) reads the target
 worker model from `--gpu`, even when the controller has no GPU. Each cell gets
 one hardware skill and [`kernel-profiling`](kernel-profiling/SKILL.md).
 
@@ -9,10 +9,13 @@ one hardware skill and [`kernel-profiling`](kernel-profiling/SKILL.md).
 | `h100`, `h200` | `sm_90a` | [`sm90-hardware`](sm90-hardware/SKILL.md) |
 | `b200`, `gb200` | `sm_100a` | [`sm100-hardware`](sm100-hardware/SKILL.md) |
 | `b300`, `gb300` | `sm_103a` | [`sm100-hardware`](sm100-hardware/SKILL.md) |
+| `rtx5090`, `rtxpro6000` | `sm_120a` | [`sm120-hardware`](sm120-hardware/SKILL.md) |
 
 The [registry](../src/kda/skills.py) sets both the architecture in
 `repo/AGENTS.md` and the default skills. Choose a task and runtime built
-for that GPU. The built-in tasks target Blackwell.
+for that GPU. The built-in tasks target data center Blackwell (`sm_100a`,
+`sm_103a`). GeForce RTX 50 and RTX PRO boards (`sm_120a`) have no tensor memory
+and need kernels of their own.
 
 An explicit `--skills` list replaces the defaults. For example, use
 `--skills kernel-profiling` for profiling alone or `--skills ''` for no skills.
@@ -22,7 +25,8 @@ copies read-only. A fresh experiment root picks up edits to these files.
 ## Using the skills
 
 Start with the [hardware limits](sm100-hardware/reference/measured.md) for
-Blackwell or the [Hopper measurements](sm90-hardware/reference/measured.md).
+Blackwell, the [RTX 5090 measurements](sm120-hardware/reference/measured.md)
+or the [Hopper measurements](sm90-hardware/reference/measured.md).
 For compute-bound work, plan the pipeline and its cycle budget, then measure
 the longest dependency chain. The [profiling recipes](kernel-profiling/reference/recipes.md)
 and [Nsight Compute guide](kernel-profiling/reference/ncu.md) cover measurement

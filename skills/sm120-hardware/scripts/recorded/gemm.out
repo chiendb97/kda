@@ -1,0 +1,22 @@
+# gemm | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+check BF16                           tile 128 x 128,  256 x  384 x  512, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 1.4e-07
+check BF16                           tile 128 x 128, 1024 x  512 x   32, BF16 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check FP8, plain e4m3 MMA            tile 128 x 128,  256 x  384 x  512, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check FP8, mxf8f6f4 with unit scales tile 128 x 128,  256 x  384 x  512, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check FP8, mxf8f6f4 with unit scales tile 256 x 128,  512 x  384 x  512, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check MXFP8                          tile 128 x 128,  256 x  384 x  512, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 2.9e-08
+check MXFP8                          tile 256 x 128,  512 x  256 x 1536, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 4.4e-08
+check MXFP8                          tile 256 x 128,  256 x  128 x   64, BF16 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check NVFP4                          tile 128 x 128,  384 x  128 x  256, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check NVFP4                          tile 256 x 128,  512 x  384 x 1024, FP32 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+check NVFP4                          tile 256 x 128,  256 x  128 x  128, BF16 output: PASS, 0 wrong, worst error / sum |a b| = 0.0e+00
+speed BF16                           tile 128 x 128,  4352 x  5120 x  4096, BF16 output:   0.743 ms =   246 TFLOPS, operands and scales 3.84 TB/s
+speed FP8, plain e4m3 MMA            tile 128 x 128,  4352 x  5120 x  8192, BF16 output:   0.752 ms =   486 TFLOPS, operands and scales 3.79 TB/s
+speed FP8, mxf8f6f4 with unit scales tile 128 x 128,  4352 x  5120 x  8192, BF16 output:   0.524 ms =   696 TFLOPS, operands and scales 5.44 TB/s
+speed FP8, mxf8f6f4 with unit scales tile 256 x 128,  4352 x  5120 x  8192, BF16 output:   0.469 ms =   778 TFLOPS, operands and scales 4.56 TB/s
+speed MXFP8                          tile 128 x 128,  4352 x  5120 x  8192, BF16 output:   0.535 ms =   683 TFLOPS, operands and scales 5.50 TB/s
+speed MXFP8                          tile 256 x 128,  4352 x  5120 x  8192, BF16 output:   0.479 ms =   762 TFLOPS, operands and scales 4.60 TB/s
+speed MXFP8                          tile 256 x 128,  4352 x  5120 x  4096, BF16 output:   0.246 ms =   743 TFLOPS, operands and scales 4.49 TB/s
+speed NVFP4                          tile 128 x 128,  4352 x  5120 x 16384, BF16 output:   0.551 ms =  1325 TFLOPS, operands and scales 5.82 TB/s
+speed NVFP4                          tile 256 x 128,  4352 x  5120 x 16384, BF16 output:   0.465 ms =  1570 TFLOPS, operands and scales 5.18 TB/s
+speed NVFP4                          tile 256 x 128,  4352 x  5120 x  4096, BF16 output:   0.133 ms =  1371 TFLOPS, operands and scales 4.52 TB/s

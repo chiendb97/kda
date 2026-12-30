@@ -1,0 +1,36 @@
+# handoff | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+handoff 1 warp  per side, named barrier                 alone     :   70.6 cycles [70.6-71.0]
+handoff 1 warp  per side, mbarrier, 1 arrive per warp   alone     :  210.8 cycles [210.8-210.8]
+handoff 1 warp  per side, mbarrier, 1 arrive per thread alone     :  194.7 cycles [194.7-194.7]
+handoff 4 warps per side, named barrier                 alone     :   76.3 cycles [76.3-76.4]
+handoff 4 warps per side, mbarrier, 1 arrive per warp   alone     :  220.7 cycles [220.7-221.3]
+handoff 4 warps per side, mbarrier, 1 arrive per thread alone     :  202.1 cycles [202.1-205.1]
+handoff 1 warp  per side, named barrier                 beside MMA:   71.7 cycles [71.6-71.8] | background 4.08 cycles per MMA
+handoff 1 warp  per side, mbarrier, 1 arrive per warp   beside MMA:  217.5 cycles [217.4-217.5] | background 4.07 cycles per MMA
+handoff 1 warp  per side, mbarrier, 1 arrive per thread beside MMA:  194.2 cycles [194.1-194.3] | background 4.06 cycles per MMA
+handoff 4 warps per side, named barrier                 beside MMA:   78.6 cycles [78.6-78.7] | background 4.06 cycles per MMA
+handoff 4 warps per side, mbarrier, 1 arrive per warp   beside MMA:  226.0 cycles [225.8-226.3] | background 4.06 cycles per MMA
+handoff 4 warps per side, mbarrier, 1 arrive per thread beside MMA:  209.2 cycles [209.2-209.4] | background 4.06 cycles per MMA
+bulk copy of    16 B, one at a time, issue to wait:   459 cycles from L2,  1044 from DRAM
+bulk copy of   128 B, one at a time, issue to wait:   461 cycles from L2,  1064 from DRAM
+bulk copy of  1024 B, one at a time, issue to wait:   481 cycles from L2,  1303 from DRAM
+bulk copy of  4096 B, one at a time, issue to wait:   565 cycles from L2,  1401 from DRAM
+bulk copy of 16384 B, one at a time, issue to wait:   948 cycles from L2,  1648 from DRAM
+ring: cycles per slot, L2-resident source, 4 consumer warps
+ring  1024 B x  2: consumers read nothing   339 | 16 B per thread   366 (without the fence   359) | whole slot   425 =   2.4 B/clk
+ring  2048 B x  2: consumers read nothing   351 | 16 B per thread   380 (without the fence   373) | whole slot   436 =   4.7 B/clk
+ring  4096 B x  2: consumers read nothing   390 | 16 B per thread   399 (without the fence   399) | whole slot   501 =   8.2 B/clk
+ring  8192 B x  2: consumers read nothing   456 | 16 B per thread   462 (without the fence   454) | whole slot   633 =  12.9 B/clk
+ring 16384 B x  2: consumers read nothing   579 | 16 B per thread   589 (without the fence   584) | whole slot   896 =  18.3 B/clk
+ring  1024 B x  4: consumers read nothing   232 | 16 B per thread   232 (without the fence   232) | whole slot   295 =   3.5 B/clk
+ring  2048 B x  4: consumers read nothing   232 | 16 B per thread   233 (without the fence   232) | whole slot   297 =   6.9 B/clk
+ring  4096 B x  4: consumers read nothing   233 | 16 B per thread   232 (without the fence   231) | whole slot   366 =  11.2 B/clk
+ring  8192 B x  4: consumers read nothing   258 | 16 B per thread   260 (without the fence   260) | whole slot   500 =  16.4 B/clk
+ring 16384 B x  4: consumers read nothing   513 | 16 B per thread   513 (without the fence   513) | whole slot   773 =  21.2 B/clk
+ring  1024 B x  8: consumers read nothing   236 | 16 B per thread   237 (without the fence   236) | whole slot   303 =   3.4 B/clk
+ring  2048 B x  8: consumers read nothing   237 | 16 B per thread   238 (without the fence   238) | whole slot   305 =   6.7 B/clk
+ring  4096 B x  8: consumers read nothing   237 | 16 B per thread   236 (without the fence   236) | whole slot   372 =  11.0 B/clk
+ring  8192 B x  8: consumers read nothing   257 | 16 B per thread   257 (without the fence   257) | whole slot   504 =  16.3 B/clk
+ring  1024 B x 16: consumers read nothing   236 | 16 B per thread   237 (without the fence   235) | whole slot   302 =   3.4 B/clk
+ring  2048 B x 16: consumers read nothing   237 | 16 B per thread   237 (without the fence   238) | whole slot   305 =   6.7 B/clk
+ring  4096 B x 16: consumers read nothing   237 | 16 B per thread   236 (without the fence   235) | whole slot   372 =  11.0 B/clk

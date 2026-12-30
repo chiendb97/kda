@@ -1,0 +1,12 @@
+# launch_cost | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+clock 2958 MHz
+spin     0 cyc | eager         | per launch: events    3.12 us [2.88-3.30] | GPU period    3.07 us [2.85-3.28] | in-kernel 0.03 us
+spin     0 cyc | eager +blk    | per launch: events    0.82 us [0.82-0.83] | GPU period    0.81 us [0.80-0.81] | in-kernel 0.03 us
+spin     0 cyc | graph         | per launch: events    0.68 us [0.67-1.79] | GPU period    0.66 us [0.66-0.69] | in-kernel 0.03 us
+spin     0 cyc | graph +blk    | per launch: events    0.68 us [0.68-0.68] | GPU period    0.66 us [0.66-0.66] | in-kernel 0.03 us
+spin 20000 cyc | eager         | per launch: events    7.58 us [7.57-7.61] | GPU period    7.55 us [7.54-7.55] | in-kernel 6.77 us
+spin 20000 cyc | eager +blk    | per launch: events    7.56 us [7.56-7.57] | GPU period    7.55 us [7.55-7.55] | in-kernel 6.77 us
+spin 20000 cyc | graph         | per launch: events    7.42 us [7.41-8.51] | GPU period    7.40 us [7.39-7.40] | in-kernel 6.77 us
+spin 20000 cyc | graph +blk    | per launch: events    7.41 us [7.41-7.42] | GPU period    7.40 us [7.39-7.40] | in-kernel 6.77 us
+clock 2958 MHz
+err=no error

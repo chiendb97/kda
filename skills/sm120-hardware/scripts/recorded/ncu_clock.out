@@ -1,0 +1,12 @@
+# ncu 2026.1.0 on GB202 (RTX 5090): the SM clock it really holds, sm__cycles_elapsed.avg.per_second, and gpu__time_duration.sum
+# ncu --clock-control {boost (the default) | base} --kernel-name-base demangled --kernel-name 'regex:gemm<' --filter-mode per-launch-config --launch-count 1 --metrics ... --csv ./gemm
+# ../examples/gemm.cu, 4352 x 5120 x K on 170 SMs; 'light': its correctness runs on 3-6 SMs, 5-32 us
+light                                           boost 2438-2465 MHz             base 1975-2016 MHz
+BF16                            tile 128 x 128  boost  2446 MHz,  872.7 us     base  1985 MHz, 1086.8 us
+FP8, plain e4m3 MMA             tile 128 x 128  boost  2442 MHz,  874.4 us     base  1975 MHz, 1090.8 us
+FP8, mxf8f6f4 with unit scales  tile 128 x 128  boost  2076 MHz,  572.2 us     base  1839 MHz,  650.6 us
+FP8, mxf8f6f4 with unit scales  tile 256 x 128  boost  2158 MHz,  521.5 us     base  1853 MHz,  612.2 us
+MXFP8                           tile 128 x 128  boost  2083 MHz,  584.5 us     base  1840 MHz,  668.6 us
+MXFP8                           tile 256 x 128  boost  2149 MHz,  530.9 us     base  1836 MHz,  629.6 us
+NVFP4                           tile 128 x 128  boost  2088 MHz,  574.4 us     base  1877 MHz,  656.8 us
+NVFP4                           tile 256 x 128  boost  2192 MHz,  520.4 us     base  1865 MHz,  616.9 us

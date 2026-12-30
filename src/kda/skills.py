@@ -27,12 +27,15 @@ GPU_TARGETS = {
     "gb200": GpuTarget("10.0", "sm_100a", "sm100-hardware"),
     "b300": GpuTarget("10.3", "sm_103a", "sm100-hardware"),
     "gb300": GpuTarget("10.3", "sm_103a", "sm100-hardware"),
+    "rtx5090": GpuTarget("12.0", "sm_120a", "sm120-hardware"),
+    "rtxpro6000": GpuTarget("12.0", "sm_120a", "sm120-hardware"),
 }
 
 # Keys are directory names under skills/. Values go into the cell's AGENTS.md.
 SKILLS = {
     "sm90-hardware": "Check Hopper limits, warpgroup synchronization and instruction behavior.",
     "sm100-hardware": "Check Blackwell limits, memory layouts and synchronization contracts.",
+    "sm120-hardware": "Check GeForce RTX 50 and RTX PRO limits, contracts, layouts and kernel designs.",
     "kernel-profiling": (
         "Plan the pipeline, measure the critical path and analyze Nsight Compute reports. "
         "Profile a separate probe because the benchmark already uses CUPTI."

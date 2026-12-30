@@ -1,0 +1,12 @@
+# clc | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+once: grid of      1 CTAs, 20 launches: every tile processed exactly once
+once: grid of    100 CTAs, 20 launches: every tile processed exactly once
+once: grid of    170 CTAs, 20 launches: every tile processed exactly once
+once: grid of    171 CTAs, 20 launches: every tile processed exactly once
+once: grid of   1000 CTAs, 20 launches: every tile processed exactly once
+once: grid of 100000 CTAs, 20 launches: every tile processed exactly once
+cost: first try_cancel to visible response, mean over 170 SMs asking at once: 440 cycles [436, 446]
+work: 3400 tiles, equal length of  2000 cycles:  one CTA per tile 19.3 us  persistent, round robin 15.3 us  CLC, one tile ahead 17.5 us
+work: 3400 tiles, equal length of 10000 cycles:  one CTA per tile 73.5 us  persistent, round robin 69.6 us  CLC, one tile ahead 71.9 us
+work: 3400 tiles, lengths 1 / 4 / 16 units of  2000 cycles:  one CTA per tile 92.3 us  persistent, round robin 121.2 us  CLC, one tile ahead 97.4 us
+work: 3400 tiles, lengths 1 / 4 / 16 units of 10000 cycles:  one CTA per tile 438.4 us  persistent, round robin 599.1 us  CLC, one tile ahead 471.2 us

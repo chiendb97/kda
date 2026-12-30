@@ -1,0 +1,9 @@
+# sustained | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+bf16                   registers only: 2894 MHz in the kernel,    251 TFLOPS, DRAM 0.00 TB/s | nvidia-smi: 371.33 W, 2880 MHz, 13801 MHz, 47
+bf16                   + DRAM stream : 2893 MHz in the kernel,    251 TFLOPS, DRAM 1.70 TB/s | nvidia-smi: 567.86 W, 2895 MHz, 13801 MHz, 51
+e4m3 (f16 acc)         + DRAM stream : 2615 MHz in the kernel,    904 TFLOPS, DRAM 1.64 TB/s | nvidia-smi: 574.99 W, 2610 MHz, 13801 MHz, 54
+mxf8f6f4 e4m3 x e4m3   registers only: 2794 MHz in the kernel,    969 TFLOPS, DRAM 0.00 TB/s | nvidia-smi: 574.84 W, 2790 MHz, 13801 MHz, 60
+mxf8f6f4 e4m3 x e4m3   + DRAM stream : 2486 MHz in the kernel,    856 TFLOPS, DRAM 1.67 TB/s | nvidia-smi: 575.10 W, 2482 MHz, 13801 MHz, 56
+mxf4nvf4 4X ue4m3      registers only: 2823 MHz in the kernel,   1958 TFLOPS, DRAM 0.00 TB/s | nvidia-smi: 574.62 W, 2820 MHz, 13801 MHz, 62
+mxf4nvf4 4X ue4m3      + DRAM stream : 2565 MHz in the kernel,   1767 TFLOPS, DRAM 1.61 TB/s | nvidia-smi: 574.97 W, 2565 MHz, 13801 MHz, 58
+s8                     + DRAM stream : 2623 MHz in the kernel,    901 TOPS  , DRAM 1.64 TB/s | nvidia-smi: 574.91 W, 2617 MHz, 13801 MHz, 59

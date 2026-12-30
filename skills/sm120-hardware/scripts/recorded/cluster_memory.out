@@ -1,0 +1,6 @@
+# cluster_memory | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+launch 1, copy to .shared::cta    :       0 MiB more device memory in use, 0 wrong bytes
+launch 2, copy to .shared::cluster:    3386 MiB more device memory in use, 0 wrong bytes
+# cluster_memory | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+launch 1, copy to .shared::cluster:    3386 MiB more device memory in use, 0 wrong bytes
+launch 2, copy to .shared::cta    :       0 MiB more device memory in use, 0 wrong bytes

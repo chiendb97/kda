@@ -1,0 +1,45 @@
+# read_paths | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+## dram: 1 GiB, one pass, grid stride. bytes in flight per SM = CTAs x threads x bytes x 4 loads per iteration
+dram  1 CTA x 256 threads per SM: ldg4                1.57 | ldg16               1.69 | ldg32               1.69 | ldg32 L1-no-alloc   1.69 TB/s
+dram  1 CTA x 512 threads per SM: ldg4                1.69 | ldg16               1.70 | ldg32               1.70 | ldg32 L1-no-alloc   1.70 TB/s
+dram  2 CTA x 256 threads per SM: ldg4                1.69 | ldg16               1.70 | ldg32               1.70 | ldg32 L1-no-alloc   1.70 TB/s
+dram  2 CTA x 512 threads per SM: ldg4                1.69 | ldg16               1.70 | ldg32               1.70 | ldg32 L1-no-alloc   1.70 TB/s
+dram  4 CTA x 256 threads per SM: ldg4                1.69 | ldg16               1.70 | ldg32               1.70 | ldg32 L1-no-alloc   1.70 TB/s
+dram  4 CTA x 512 threads per SM: ldg4                1.69 | ldg16               1.70 | ldg32               1.70 | ldg32 L1-no-alloc   1.70 TB/s
+## width: DRAM, 32-byte loads, one load per thread per iteration (k_ldg<LDG32, 1>)
+width   32 threads per SM,   1024 B in flight:  0.43 TB/s
+width   64 threads per SM,   2048 B in flight:  0.85 TB/s
+width  128 threads per SM,   4096 B in flight:  1.44 TB/s
+width  256 threads per SM,   8192 B in flight:  1.69 TB/s
+width  512 threads per SM,  16384 B in flight:  1.69 TB/s
+width 1024 threads per SM,  32768 B in flight:  1.70 TB/s
+## copies: DRAM, 1 GiB, one CTA per SM, bytes in flight = slot x slots
+copies slot  4096 x 2: cp.async 16 B  1.65 | bulk  1.66 TB/s
+copies slot  4096 x 4: cp.async 16 B  1.68 | bulk  1.68 TB/s
+copies slot  4096 x 8: cp.async 16 B  1.67 | bulk  1.68 TB/s
+copies slot  8192 x 4: cp.async 16 B  1.69 | bulk  1.69 TB/s
+copies slot  8192 x 8: cp.async 16 B  1.69 | bulk  1.70 TB/s
+copies slot 16384 x 4: cp.async 16 B  1.70 | bulk  1.70 TB/s
+## l2: working set read in rotated shares; TB/s of bytes read (sets are multiples of 5570560 B)
+l2   16.7 MB: ldg16  7.36 | ldg32  7.35 | cp.async 8 x 4 KB  2.91 | bulk 8 x 4 KB  3.40 | bulk 4 x 16 KB  7.35 TB/s
+l2   33.4 MB: ldg16  7.37 | ldg32  7.34 | cp.async 8 x 4 KB  2.93 | bulk 8 x 4 KB  3.65 | bulk 4 x 16 KB  7.31 TB/s
+l2   50.1 MB: ldg16  7.38 | ldg32  7.33 | cp.async 8 x 4 KB  2.94 | bulk 8 x 4 KB  3.65 | bulk 4 x 16 KB  7.35 TB/s
+l2   66.8 MB: ldg16  7.39 | ldg32  7.35 | cp.async 8 x 4 KB  2.94 | bulk 8 x 4 KB  3.66 | bulk 4 x 16 KB  7.34 TB/s
+l2   78.0 MB: ldg16  7.38 | ldg32  7.33 | cp.async 8 x 4 KB  2.94 | bulk 8 x 4 KB  3.66 | bulk 4 x 16 KB  7.35 TB/s
+l2   89.1 MB: ldg16  7.40 | ldg32  7.36 | cp.async 8 x 4 KB  2.95 | bulk 8 x 4 KB  3.66 | bulk 4 x 16 KB  7.35 TB/s
+l2   94.7 MB: ldg16  7.38 | ldg32  7.35 | cp.async 8 x 4 KB  2.95 | bulk 8 x 4 KB  3.66 | bulk 4 x 16 KB  7.35 TB/s
+l2  100.3 MB: ldg16  7.31 | ldg32  7.26 | cp.async 8 x 4 KB  2.95 | bulk 8 x 4 KB  3.66 | bulk 4 x 16 KB  7.23 TB/s
+l2  105.8 MB: ldg16  7.21 | ldg32  7.18 | cp.async 8 x 4 KB  2.95 | bulk 8 x 4 KB  3.64 | bulk 4 x 16 KB  7.11 TB/s
+l2  111.4 MB: ldg16  6.93 | ldg32  6.92 | cp.async 8 x 4 KB  2.89 | bulk 8 x 4 KB  3.55 | bulk 4 x 16 KB  6.64 TB/s
+l2  133.7 MB: ldg16  6.23 | ldg32  6.23 | cp.async 8 x 4 KB  2.77 | bulk 8 x 4 KB  3.39 | bulk 4 x 16 KB  5.72 TB/s
+l2  200.5 MB: ldg16  2.72 | ldg32  2.79 | cp.async 8 x 4 KB  1.78 | bulk 8 x 4 KB  1.81 | bulk 4 x 16 KB  2.31 TB/s
+## sms: L2-resident set of 512 KB per active SM, 129 passes: bytes per clock per SM at the clock inside the kernel
+sms   1: ldg16   0.09 TB/s  31.9 B/clk/SM at 2842 MHz | ldg32   0.09 TB/s  31.9 at 2842 | bulk 4 x 16 KB   0.06 TB/s  21.1 at 2803
+sms   5: ldg16   0.45 TB/s  31.9 B/clk/SM at 2803 MHz | ldg32   0.45 TB/s  31.9 at 2803 | bulk 4 x 16 KB   0.30 TB/s  21.0 at 2840
+sms  10: ldg16   0.94 TB/s  31.9 B/clk/SM at 2945 MHz | ldg32   0.94 TB/s  31.9 at 2947 | bulk 4 x 16 KB   0.62 TB/s  21.0 at 2946
+sms  20: ldg16   1.88 TB/s  31.9 B/clk/SM at 2946 MHz | ldg32   1.88 TB/s  31.9 at 2946 | bulk 4 x 16 KB   1.24 TB/s  21.0 at 2947
+sms  40: ldg16   3.75 TB/s  31.9 B/clk/SM at 2940 MHz | ldg32   3.75 TB/s  31.8 at 2943 | bulk 4 x 16 KB   2.46 TB/s  20.9 at 2943
+sms  85: ldg16   7.36 TB/s  29.6 B/clk/SM at 2928 MHz | ldg32   7.32 TB/s  29.4 at 2933 | bulk 4 x 16 KB   5.25 TB/s  21.0 at 2938
+sms 128: ldg16   7.43 TB/s  19.8 B/clk/SM at 2929 MHz | ldg32   7.37 TB/s  19.6 at 2934 | bulk 4 x 16 KB   7.45 TB/s  19.9 at 2929
+sms 170: ldg16   7.41 TB/s  14.9 B/clk/SM at 2928 MHz | ldg32   7.37 TB/s  14.8 at 2930 | bulk 4 x 16 KB   7.38 TB/s  14.8 at 2927
+done

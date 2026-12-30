@@ -131,6 +131,8 @@ def test_only_local_flows_can_be_staged(stage_cells, tmp_path):
         ("gb200", "sm_100a", "sm100-hardware"),
         ("b300", "sm_103a", "sm100-hardware"),
         ("gb300", "sm_103a", "sm100-hardware"),
+        ("rtx5090", "sm_120a", "sm120-hardware"),
+        ("rtxpro6000", "sm_120a", "sm120-hardware"),
     ],
 )
 def test_gpu_selects_the_arch_and_two_local_skills(

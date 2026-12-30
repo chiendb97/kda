@@ -1,0 +1,11 @@
+# sparse | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+sparse bf16 k32, f32 acc                latency  34.4 | cycles per MMA per SM, warps 1/4/8/16:  32.47   8.03   8.00   8.00 |   512 effective MAC/clk/SM ( 256 nonzero) | GPU    510 effective TFLOPS
+sparse f16 k32, f16 acc                 latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.25   4.29   4.00   4.00 |  1024 effective MAC/clk/SM ( 512 nonzero) | GPU   1008 effective TFLOPS
+sparse tf32 k16                         latency  34.4 | cycles per MMA per SM, warps 1/4/8/16:  32.67   8.08   8.00   8.00 |   256 effective MAC/clk/SM ( 128 nonzero) | GPU    252 effective TFLOPS
+sparse e4m3 k64, f32 acc                latency  34.4 | cycles per MMA per SM, warps 1/4/8/16:  32.14   8.09   8.00   8.00 |  1024 effective MAC/clk/SM ( 512 nonzero) | GPU   1009 effective TFLOPS
+sparse kind::f8f6f4 e4m3 k64, f16 acc   latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.25   4.31   4.03   4.00 |  2046 effective MAC/clk/SM (1023 nonzero) | GPU   2010 effective TFLOPS
+sparse mxf8f6f4 e4m3 x e4m3 k64         latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.31   4.33   4.03   4.03 |  2032 effective MAC/clk/SM (1016 nonzero) | GPU   1992 effective TFLOPS
+sparse mxf8f6f4 e4m3 x e2m1 k64         latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.31   4.35   4.03   4.03 |  2032 effective MAC/clk/SM (1016 nonzero) | GPU   1972 effective TFLOPS
+sparse mxf4 2X k128                     latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.31   4.33   4.03   4.03 |  4063 effective MAC/clk/SM (2032 nonzero) | GPU   3985 effective TFLOPS
+sparse mxf4nvf4 4X ue4m3 k128           latency  29.0 | cycles per MMA per SM, warps 1/4/8/16:  17.31   4.33   4.03   4.03 |  4066 effective MAC/clk/SM (2033 nonzero) | GPU   3985 effective TFLOPS
+sparse s8 k64                           latency  27.0 | cycles per MMA per SM, warps 1/4/8/16:  17.12   4.28   4.02   4.02 |  2040 effective MAC/clk/SM (1020 nonzero) | GPU   1998 effective TOPS

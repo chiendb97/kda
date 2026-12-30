@@ -1,0 +1,56 @@
+# overlap | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+bf16                   + FFMA                alone:  8.02 cycles per MMA,  116.9 lane ops/clk/SM | together: MMA x1.725, work x1.001, span / max 1.95, / sum 1.00
+bf16                   + IMAD                alone:  8.03 cycles per MMA,   60.3 lane ops/clk/SM | together: MMA x1.088, work x1.073, span / max 1.09, / sum 0.55
+bf16                   + LOP3/SHF            alone:  8.02 cycles per MMA,   21.3 lane ops/clk/SM | together: MMA x1.050, work x1.042, span / max 1.05, / sum 0.53
+bf16                   + MUFU.EX2            alone:  8.02 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.003, work x1.005, span / max 1.01, / sum 0.51
+bf16                   + MUFU.RSQ            alone:  8.02 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.003, work x1.005, span / max 1.01, / sum 0.51
+bf16                   + ldmatrix.x4         alone:  8.02 cycles per MMA,  127.9 B/clk/SM        | together: MMA x1.048, work x1.054, span / max 1.06, / sum 0.53
+bf16                   + LDS.128             alone:  8.02 cycles per MMA,  125.0 B/clk/SM        | together: MMA x1.056, work x1.019, span / max 1.06, / sum 0.53
+bf16                   + int4->bf16 dequant  alone:  8.02 cycles per MMA,   10.4 words/clk/SM    | together: MMA x1.195, work x1.110, span / max 1.20, / sum 0.60
+bf16                   + fp4->bf16 cvt       alone:  8.02 cycles per MMA,   58.5 lane ops/clk/SM | together: MMA x1.047, work x1.062, span / max 1.05, / sum 0.53
+mxf8f6f4 e4m3 x e4m3   + FFMA                alone:  4.03 cycles per MMA,  116.9 lane ops/clk/SM | together: MMA x1.738, work x1.003, span / max 1.95, / sum 1.00
+mxf8f6f4 e4m3 x e4m3   + IMAD                alone:  4.02 cycles per MMA,   60.3 lane ops/clk/SM | together: MMA x1.266, work x1.273, span / max 1.27, / sum 0.64
+mxf8f6f4 e4m3 x e4m3   + LOP3/SHF            alone:  4.03 cycles per MMA,   21.2 lane ops/clk/SM | together: MMA x1.199, work x1.210, span / max 1.20, / sum 0.60
+mxf8f6f4 e4m3 x e4m3   + MUFU.EX2            alone:  4.03 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.014, work x1.005, span / max 1.02, / sum 0.51
+mxf8f6f4 e4m3 x e4m3   + MUFU.RSQ            alone:  4.03 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.013, work x1.005, span / max 1.02, / sum 0.51
+mxf8f6f4 e4m3 x e4m3   + ldmatrix.x4         alone:  4.02 cycles per MMA,  126.6 B/clk/SM        | together: MMA x1.182, work x1.078, span / max 1.19, / sum 0.60
+mxf8f6f4 e4m3 x e4m3   + LDS.128             alone:  4.02 cycles per MMA,  125.0 B/clk/SM        | together: MMA x1.192, work x1.037, span / max 1.20, / sum 0.60
+mxf8f6f4 e4m3 x e4m3   + int4->bf16 dequant  alone:  4.02 cycles per MMA,   10.8 words/clk/SM    | together: MMA x1.416, work x1.324, span / max 1.42, / sum 0.71
+mxf8f6f4 e4m3 x e4m3   + fp4->bf16 cvt       alone:  4.02 cycles per MMA,   58.5 lane ops/clk/SM | together: MMA x1.150, work x1.172, span / max 1.15, / sum 0.58
+mxf4nvf4 4X ue4m3      + FFMA                alone:  4.02 cycles per MMA,  116.9 lane ops/clk/SM | together: MMA x1.755, work x1.004, span / max 1.95, / sum 1.00
+mxf4nvf4 4X ue4m3      + IMAD                alone:  4.02 cycles per MMA,   60.3 lane ops/clk/SM | together: MMA x1.253, work x1.258, span / max 1.26, / sum 0.63
+mxf4nvf4 4X ue4m3      + LOP3/SHF            alone:  4.03 cycles per MMA,   21.2 lane ops/clk/SM | together: MMA x1.200, work x1.210, span / max 1.20, / sum 0.60
+mxf4nvf4 4X ue4m3      + MUFU.EX2            alone:  4.02 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.014, work x1.005, span / max 1.02, / sum 0.51
+mxf4nvf4 4X ue4m3      + MUFU.RSQ            alone:  4.03 cycles per MMA,   16.0 lane ops/clk/SM | together: MMA x1.013, work x1.005, span / max 1.02, / sum 0.51
+mxf4nvf4 4X ue4m3      + ldmatrix.x4         alone:  4.03 cycles per MMA,  127.9 B/clk/SM        | together: MMA x1.180, work x1.089, span / max 1.19, / sum 0.60
+mxf4nvf4 4X ue4m3      + LDS.128             alone:  4.02 cycles per MMA,  125.0 B/clk/SM        | together: MMA x1.192, work x1.036, span / max 1.20, / sum 0.60
+mxf4nvf4 4X ue4m3      + int4->bf16 dequant  alone:  4.02 cycles per MMA,   10.8 words/clk/SM    | together: MMA x1.415, work x1.323, span / max 1.42, / sum 0.71
+mxf4nvf4 4X ue4m3      + fp4->bf16 cvt       alone:  4.03 cycles per MMA,   58.5 lane ops/clk/SM | together: MMA x1.150, work x1.171, span / max 1.15, / sum 0.58
+density bf16                   + FFMA    1.53 warp instr/clk/SM | MMA x1.269, work x1.105, exposed fraction 0.28
+density bf16                   + FFMA    2.60 warp instr/clk/SM | MMA x1.424, work x1.156, exposed fraction 0.43
+density bf16                   + FFMA    2.94 warp instr/clk/SM | MMA x1.363, work x1.131, exposed fraction 0.37
+density bf16                   + FFMA    3.91 warp instr/clk/SM | MMA x1.002, work x1.002, exposed fraction 1.00
+density bf16                   + IADD    1.51 warp instr/clk/SM | MMA x1.099, work x1.109, exposed fraction 0.10
+density bf16                   + IADD    1.57 warp instr/clk/SM | MMA x1.108, work x1.125, exposed fraction 0.12
+density bf16                   + IADD    3.82 warp instr/clk/SM | MMA x1.242, work x1.249, exposed fraction 0.25
+density bf16                   + SHF     1.85 warp instr/clk/SM | MMA x1.140, work x1.164, exposed fraction 0.15
+density bf16                   + SHF     1.97 warp instr/clk/SM | MMA x1.131, work x1.118, exposed fraction 0.14
+density bf16                   + SHF     2.00 warp instr/clk/SM | MMA x1.080, work x1.073, exposed fraction 0.08
+density bf16                   + IMAD    1.83 warp instr/clk/SM | MMA x1.121, work x1.141, exposed fraction 0.13
+density bf16                   + IMAD    2.00 warp instr/clk/SM | MMA x1.091, work x1.090, exposed fraction 0.10
+density bf16                   + HFMA2   1.83 warp instr/clk/SM | MMA x1.171, work x1.192, exposed fraction 0.18
+density bf16                   + HFMA2   1.98 warp instr/clk/SM | MMA x1.204, work x1.195, exposed fraction 0.21
+density mxf8f6f4 e4m3 x e4m3   + FFMA    1.53 warp instr/clk/SM | MMA x1.517, work x1.351, exposed fraction 0.53
+density mxf8f6f4 e4m3 x e4m3   + FFMA    2.60 warp instr/clk/SM | MMA x1.652, work x1.410, exposed fraction 0.66
+density mxf8f6f4 e4m3 x e4m3   + FFMA    2.90 warp instr/clk/SM | MMA x1.573, work x1.355, exposed fraction 0.58
+density mxf8f6f4 e4m3 x e4m3   + FFMA    3.91 warp instr/clk/SM | MMA x1.002, work x1.002, exposed fraction 1.00
+density mxf8f6f4 e4m3 x e4m3   + IADD    1.54 warp instr/clk/SM | MMA x1.177, work x1.245, exposed fraction 0.24
+density mxf8f6f4 e4m3 x e4m3   + IADD    1.57 warp instr/clk/SM | MMA x1.283, work x1.366, exposed fraction 0.36
+density mxf8f6f4 e4m3 x e4m3   + IADD    3.82 warp instr/clk/SM | MMA x1.502, work x1.567, exposed fraction 0.56
+density mxf8f6f4 e4m3 x e4m3   + SHF     1.85 warp instr/clk/SM | MMA x1.346, work x1.372, exposed fraction 0.36
+density mxf8f6f4 e4m3 x e4m3   + SHF     1.98 warp instr/clk/SM | MMA x1.277, work x1.275, exposed fraction 0.28
+density mxf8f6f4 e4m3 x e4m3   + SHF     2.00 warp instr/clk/SM | MMA x1.153, work x1.169, exposed fraction 0.16
+density mxf8f6f4 e4m3 x e4m3   + IMAD    1.83 warp instr/clk/SM | MMA x1.242, work x1.263, exposed fraction 0.25
+density mxf8f6f4 e4m3 x e4m3   + IMAD    1.99 warp instr/clk/SM | MMA x1.250, work x1.264, exposed fraction 0.26
+density mxf8f6f4 e4m3 x e4m3   + HFMA2   1.83 warp instr/clk/SM | MMA x1.333, work x1.356, exposed fraction 0.34
+density mxf8f6f4 e4m3 x e4m3   + HFMA2   1.98 warp instr/clk/SM | MMA x1.398, work x1.406, exposed fraction 0.40

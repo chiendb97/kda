@@ -1,0 +1,4 @@
+# regalloc | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+168 for every thread :  1814.4 cycles per iteration of 208 IMADs in 8 warps (2 warp IMADs per clock would give 832)
+setmaxnreg 232 / 40  :   834.1 cycles per iteration of 208 IMADs in 8 warps (2 warp IMADs per clock would give 832)
+results: both variants bitwise equal, thread 5 against the host equal

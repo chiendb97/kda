@@ -1,0 +1,12 @@
+# convert | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+e2m1x2 -> bf16x2                    256 inputs,     0 differ from the model  low nibble to the low half
+e2m1x2 -> bf16x2 scaled n2       131072 inputs,     0 normal results differ; subnormal results not exact 0, NaN scale or code not NaN 0, overflow not Inf 0
+e4m3x2 -> bf16x2 scaled n2       131072 inputs,     0 normal results differ; subnormal results not exact 192, NaN scale or code not NaN 0, overflow not Inf 0
+bf16x2 -> e2m1x2 rn satfinite     65536 inputs,     0 differ from the model  nearest, ties to even, saturating; NaN gives 0x77
+bf16x2 -> e4m3x2 rn satfinite     65536 inputs,     0 differ from the model  nearest, ties to even, saturating; NaN gives 0x7f7f
+bf16x2 -> ue8m0x2 rp satfinite    32512 inputs,     0 differ from the model  positive normals; +0 gives 0x00, -1 0x7f, +Inf 0xfe, NaN 0xff
+bf16x2 -> ue8m0x2 rz satfinite    32512 inputs,     0 differ from the model  positive normals; +0 gives 0x00, -1 0x7f, +Inf 0xfe, NaN 0xff
+e2m1x2 * e4m3 scale in bf16       65536 inputs,     0 differ from the model  exact products
+s2f6x2 -> bf16x2                  65536 inputs,     0 differ from the model  int8 / 64, low byte to the low half
+s2f6x2 -> bf16x2 scaled n2       131072 inputs,     0 normal results differ; subnormal results not exact 0, NaN scale not NaN 0
+bf16x2 -> s2f6x2 rn satfinite     65536 inputs,     0 differ from the model  round(64 x), ties to even, clamped to -128..127; NaN gives 0x7f7f

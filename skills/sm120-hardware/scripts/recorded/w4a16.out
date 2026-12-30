@@ -1,0 +1,12 @@
+# w4a16 | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+cycles per m16n8k16 MMA per SM (against no dequantization); one B fragment used by 1 | 2 | 4 row tiles of 16
+bf16             none (B in registers)           8.01 (x1.00) |  8.00 (x1.00) |  8.00 (x1.00)
+bf16             INT4: mask, or, fma.bf16x2      8.54 (x1.07) |  8.19 (x1.02) |  8.11 (x1.01)
+bf16             FP4: shift, mask, mul.bf16x2    8.55 (x1.07) |  8.26 (x1.03) |  8.13 (x1.02)
+bf16             MXFP4: scaled cvt               8.05 (x1.01) |  8.15 (x1.02) |  8.04 (x1.01)
+bf16             NVFP4: cvt, mul.bf16x2          8.51 (x1.06) |  8.27 (x1.03) |  8.14 (x1.02)
+f16 (f16 acc)    none (B in registers)           4.06 (x1.00) |  4.03 (x1.00) |  4.02 (x1.00)
+f16 (f16 acc)    INT4: mask, or, fma.bf16x2      4.92 (x1.21) |  4.42 (x1.10) |  4.08 (x1.02)
+f16 (f16 acc)    FP4: shift, mask, mul.bf16x2    5.41 (x1.33) |  4.67 (x1.16) |  4.30 (x1.07)
+f16 (f16 acc)    MXFP4: scaled cvt               4.16 (x1.02) |  4.14 (x1.03) |  4.07 (x1.01)
+f16 (f16 acc)    NVFP4: cvt, mul.bf16x2          4.47 (x1.10) |  4.16 (x1.03) |  4.06 (x1.01)

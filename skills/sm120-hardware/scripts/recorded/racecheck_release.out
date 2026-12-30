@@ -1,0 +1,20 @@
+# compute-sanitizer Version 2026.1.0.0 (build 37182542) (public-release)
+form 0 readers fence, syncwarp, one arrive   (correct) | RACECHECK SUMMARY: 100 hazards displayed (123024 errors, 0 warnings), naming a missing fence: 0
+form 1 syncwarp, one arrive, no fence        (race) | RACECHECK SUMMARY: 100 hazards displayed (123024 errors, 0 warnings), naming a missing fence: 0
+form 2 released before the loads             (race) | RACECHECK SUMMARY: 100 hazards displayed (141343 errors, 0 warnings), naming a missing fence: 0
+form 3 every reader fences and arrives       (correct) | RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings), naming a missing fence: 0
+form 4 every reader arrives, no fence        (race) | RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings), naming a missing fence: 0
+form 5 release.sync_restrict, all arrive     (correct) | RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings), naming a missing fence: 0
+form 6 producer fences, every reader arrives (correct) | RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings), naming a missing fence: 0
+fenced   MXFP8 tile 128 x 128, 256 x 256 x 512: launched once, races reported: 0
+fenced   MXFP8 tile 256 x 128, 256 x 256 x 512: launched once, races reported: 0
+fenced   NVFP4 tile 128 x 128, 256 x 256 x 1024: launched once, races reported: 0
+fenced   NVFP4 tile 256 x 128, 256 x 256 x 1024: launched once, races reported: 0
+fenced   BF16  tile 128 x 128, 256 x 256 x 256: launched once, races reported: 0
+fenced   W4A16 tile 128 x 128, 256 x 256 x 512: launched once, races reported: 0
+NO FENCE MXFP8 tile 128 x 128, 256 x 256 x 512: launched once, races reported: 0
+NO FENCE MXFP8 tile 256 x 128, 256 x 256 x 512: launched once, races reported: 0
+NO FENCE NVFP4 tile 128 x 128, 256 x 256 x 1024: launched once, races reported: 0
+NO FENCE NVFP4 tile 256 x 128, 256 x 256 x 1024: launched once, races reported: 0
+NO FENCE BF16  tile 128 x 128, 256 x 256 x 256: launched once, races reported: 0
+NO FENCE W4A16 tile 128 x 128, 256 x 256 x 512: launched once, races reported: 0

@@ -1,0 +1,23 @@
+# gemm_power | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+# 3328 x 4992 on 169 SMs; K = 4096 (BF16), 8192 (FP8), 16384 (NVFP4)
+BF16                           tile 128 x 128, burst: 0.552 ms =   246 TFLOPS at 2897 MHz, 98.3 % of the MMA rate, 3.85 TB/s from L2 =  7.9 B/clk per SM
+BF16                           tile 128 x 128, held : 0.594 ms =   229 TFLOPS at 2697 MHz, 98.1 % of the MMA rate, 3.58 TB/s from L2 =  7.9 B/clk per SM
+FP8, mxf8f6f4 with unit scales tile 128 x 128, burst: 0.383 ms =   711 TFLOPS at 2402 MHz, 85.6 % of the MMA rate, 5.56 TB/s from L2 = 13.7 B/clk per SM
+FP8, mxf8f6f4 with unit scales tile 128 x 128, held : 0.435 ms =   626 TFLOPS at 2086 MHz, 86.7 % of the MMA rate, 4.89 TB/s from L2 = 13.9 B/clk per SM
+FP8, mxf8f6f4 with unit scales tile 256 x 128, burst: 0.346 ms =   786 TFLOPS at 2458 MHz, 92.4 % of the MMA rate, 4.61 TB/s from L2 = 11.1 B/clk per SM
+FP8, mxf8f6f4 with unit scales tile 256 x 128, held : 0.395 ms =   690 TFLOPS at 2157 MHz, 92.4 % of the MMA rate, 4.04 TB/s from L2 = 11.1 B/clk per SM
+MXFP8                          tile 128 x 128, burst: 0.396 ms =   687 TFLOPS at 2395 MHz, 82.9 % of the MMA rate, 5.54 TB/s from L2 = 13.7 B/clk per SM
+MXFP8                          tile 128 x 128, held : 0.449 ms =   606 TFLOPS at 2066 MHz, 84.7 % of the MMA rate, 4.88 TB/s from L2 = 14.0 B/clk per SM
+MXFP8                          tile 256 x 128, burst: 0.356 ms =   765 TFLOPS at 2425 MHz, 91.1 % of the MMA rate, 4.62 TB/s from L2 = 11.3 B/clk per SM
+MXFP8                          tile 256 x 128, held : 0.408 ms =   667 TFLOPS at 2113 MHz, 91.1 % of the MMA rate, 4.03 TB/s from L2 = 11.3 B/clk per SM
+NVFP4                          tile 128 x 128, burst: 0.412 ms =  1323 TFLOPS at 2473 MHz, 77.3 % of the MMA rate, 5.81 TB/s from L2 = 13.9 B/clk per SM
+NVFP4                          tile 128 x 128, held : 0.446 ms =  1219 TFLOPS at 2012 MHz, 87.6 % of the MMA rate, 5.36 TB/s from L2 = 15.8 B/clk per SM
+NVFP4                          tile 256 x 128, burst: 0.349 ms =  1561 TFLOPS at 2468 MHz, 91.4 % of the MMA rate, 5.14 TB/s from L2 = 12.3 B/clk per SM
+NVFP4                          tile 256 x 128, held : 0.403 ms =  1352 TFLOPS at 2135 MHz, 91.5 % of the MMA rate, 4.46 TB/s from L2 = 12.4 B/clk per SM
+BF16                           tile 128 x 128, % of the MMA rate @ MHz on n SMs:  1: 98 @ 2932  34: 99 @ 2932  85: 99 @ 2926  136: 98 @ 2918  169: 98 @ 2887
+FP8, mxf8f6f4 with unit scales tile 128 x 128, % of the MMA rate @ MHz on n SMs:  1: 93 @ 2932  34: 93 @ 2932  85: 93 @ 2892  136: 89 @ 2592  169: 86 @ 2399
+FP8, mxf8f6f4 with unit scales tile 256 x 128, % of the MMA rate @ MHz on n SMs:  1: 96 @ 2932  34: 96 @ 2932  85: 96 @ 2911  136: 94 @ 2662  169: 92 @ 2450
+MXFP8                          tile 128 x 128, % of the MMA rate @ MHz on n SMs:  1: 90 @ 2932  34: 91 @ 2932  85: 90 @ 2892  136: 87 @ 2597  169: 83 @ 2391
+MXFP8                          tile 256 x 128, % of the MMA rate @ MHz on n SMs:  1: 95 @ 2932  34: 95 @ 2932  85: 94 @ 2916  136: 93 @ 2651  169: 91 @ 2420
+NVFP4                          tile 128 x 128, % of the MMA rate @ MHz on n SMs:  1: 91 @ 2932  34: 90 @ 2931  85: 90 @ 2904  136: 89 @ 2586  169: 77 @ 2477
+NVFP4                          tile 256 x 128, % of the MMA rate @ MHz on n SMs:  1: 95 @ 2932  34: 95 @ 2932  85: 95 @ 2915  136: 93 @ 2677  169: 92 @ 2468

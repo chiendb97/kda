@@ -1,0 +1,22 @@
+# cluster | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+occ: 40 KB per CTA, max active clusters (CTAs): 1:340(340) 2:170(340) 3:107(321) 4:85(340) 5:63(315) 6:52(312) 7:44(308) 8:41(328) 10:30(300) 12:22(264) 16:16(256)
+occ: 98 KB per CTA, max active clusters (CTAs): 1:170(170) 2:85(170) 3:52(156) 4:41(164) 5:30(150) 6:22(132) 7:22(154) 8:19(152) 10:11(110) 12:11(132) 16:8(128)
+place: 40 KB, cluster  1: 340 clusters resident, 170 of 170 SMs used, SMs per cluster 1.00, clusters with two CTAs on one SM: 0
+place: 40 KB, cluster  2: 170 clusters resident, 170 of 170 SMs used, SMs per cluster 2.00, clusters with two CTAs on one SM: 0
+place: 40 KB, cluster  4:  85 clusters resident, 170 of 170 SMs used, SMs per cluster 4.00, clusters with two CTAs on one SM: 0
+place: 40 KB, cluster  8:  41 clusters resident, 170 of 170 SMs used, SMs per cluster 8.00, clusters with two CTAs on one SM: 0
+place: 40 KB, cluster 16:  16 clusters resident, 128 of 170 SMs used, SMs per cluster 16.00, clusters with two CTAs on one SM: 0
+place: 98 KB, cluster  1: 170 clusters resident, 170 of 170 SMs used, SMs per cluster 1.00, clusters with two CTAs on one SM: 0
+place: 98 KB, cluster  2:  85 clusters resident, 170 of 170 SMs used, SMs per cluster 2.00, clusters with two CTAs on one SM: 0
+place: 98 KB, cluster  4:  41 clusters resident, 164 of 170 SMs used, SMs per cluster 4.00, clusters with two CTAs on one SM: 0
+place: 98 KB, cluster  8:  19 clusters resident, 152 of 170 SMs used, SMs per cluster 8.00, clusters with two CTAs on one SM: 0
+place: 98 KB, cluster 16:   8 clusters resident, 128 of 170 SMs used, SMs per cluster 16.00, clusters with two CTAs on one SM: 0
+dsmem: load latency own 29, neighbor 221 cycles
+dsmem:   2 CTAs in pairs, B/clk per reading CTA: LDS.128 own 127.4, neighbor 3.8 | bulk 4 KB own 2.1, neighbor 2.1
+dsmem: 170 CTAs in pairs, B/clk per reading CTA: LDS.128 own 127.4, neighbor 2.7 | bulk 4 KB own 1.6, neighbor 1.6
+dsmem: bulk copy check: 0 wrong words
+mcast: cluster 2, every CTA loads the same   : stream 1.55 TB/s, delivered 3.10 TB/s, wrong words 0
+mcast: cluster 2, one load multicast to all  : stream 0.00 TB/s, delivered 0.01 TB/s, wrong words 0
+mcast: cluster 4, every CTA loads the same   : stream 0.59 TB/s, delivered 2.35 TB/s, wrong words 0
+mcast: cluster 4, one load multicast to all  : stream 0.00 TB/s, delivered 0.00 TB/s, wrong words 0
+SM clock 2973 MHz

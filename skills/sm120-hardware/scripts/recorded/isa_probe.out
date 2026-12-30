@@ -1,0 +1,102 @@
+# Cuda compilation tools, release 13.2, V13.2.51 | .version 9.2
+instruction                                             sm_90a   sm_100a  sm_103a  sm_120   sm_120f  sm_120a  sm_121a 
+mma f16 k16                                             yes      yes      yes      yes      yes      yes      yes     
+mma bf16 k16                                            yes      yes      yes      yes      yes      yes      yes     
+mma tf32 k8                                             yes      yes      yes      yes      yes      yes      yes     
+mma e4m3 k32 f32acc                                     yes      yes      yes      yes      yes      yes      yes     
+mma e4m3 k32 f16acc                                     yes      yes      yes      yes      yes      yes      yes     
+mma e4m3 k16 f16acc                                     yes      yes      yes      yes      yes      yes      yes     
+mma kind::f8f6f4 e4m3 x e2m1                            -        -        -        -        yes      yes      yes     
+mma kind::f8f6f4 e2m3                                   -        -        -        -        yes      yes      yes     
+mma mxf8f6f4 e4m3 1X                                    -        -        -        -        yes      yes      yes     
+mma mxf4 2X ue8m0                                       -        -        -        -        yes      yes      yes     
+mma mxf4nvf4 4X ue4m3                                   -        -        -        -        yes      yes      yes     
+mma mxf4nvf4 4X ue8m0                                   -        -        -        -        yes      yes      yes     
+mma mxf4nvf4 2X ue8m0                                   -        -        -        -        yes      yes      yes     
+mma s8 k32                                              yes      yes      yes      yes      yes      yes      yes     
+mma u4 k64                                              yes      yes      yes      yes      yes      yes      yes     
+mma f64 k16                                             yes      yes      yes      yes      yes      yes      yes     
+pragma mma_throughput (PTX 9.3; older ptxas ignore it)  yes      yes      yes      yes      yes      yes      yes     
+wgmma bf16                                              yes      -        -        -        -        -        -       
+tcgen05.fence                                           -        yes      yes      -        -        -        -       
+tcgen05.alloc                                           -        yes      yes      -        -        -        -       
+tcgen05.mma f16                                         -        yes      yes      -        -        -        -       
+setmaxnreg.inc                                          yes      yes      yes      -        yes      yes      yes     
+setmaxnreg.dec                                          yes      yes      yes      -        yes      yes      yes     
+redux.sync s32                                          yes      yes      yes      yes      yes      yes      yes     
+redux.sync f32                                          -        yes      yes      -        -        -        -       
+elect.sync                                              yes      yes      yes      yes      yes      yes      yes     
+barrier.cluster                                         yes      yes      yes      yes      yes      yes      yes     
+mapa                                                    yes      yes      yes      yes      yes      yes      yes     
+st.async                                                yes      yes      yes      yes      yes      yes      yes     
+bulk smem->cluster                                      yes      yes      yes      yes      yes      yes      yes     
+bulk global->cluster multicast                          yes      yes      yes      yes      yes      yes      yes     
+clc.try_cancel                                          -        yes      yes      yes      yes      yes      yes     
+clc.try_cancel multicast                                -        yes      yes      -        yes      yes      yes     
+bulk global->smem                                       yes      yes      yes      yes      yes      yes      yes     
+bulk smem->global                                       yes      yes      yes      yes      yes      yes      yes     
+bulk global->smem .ignore_oob                           yes      yes      yes      yes      yes      yes      yes     
+bulk smem->global .cp_mask                              -        yes      yes      yes      yes      yes      yes     
+st.bulk (zero shared memory)                            -        yes      yes      yes      yes      yes      yes     
+tensor tile load                                        yes      yes      yes      yes      yes      yes      yes     
+tensor tile store                                       yes      yes      yes      yes      yes      yes      yes     
+tensor tile::gather4 to cta                             -        yes      yes      yes      yes      yes      yes     
+tensor tile::scatter4                                   -        yes      yes      -        -        -        -       
+bulk prefetch.L2                                        yes      yes      yes      yes      yes      yes      yes     
+tensor prefetch                                         yes      yes      yes      yes      yes      yes      yes     
+tensormap.replace                                       yes      yes      yes      -        yes      yes      yes     
+tensormap.replace .alloc_small (PTX 9.5)                -        -        -        -        -        -        -       
+cp.async 16B                                            yes      yes      yes      yes      yes      yes      yes     
+ldmatrix x4 b16                                         yes      yes      yes      yes      yes      yes      yes     
+ldmatrix x4 trans b16                                   yes      yes      yes      yes      yes      yes      yes     
+ldmatrix m16n16 x2 trans b8                             -        yes      yes      -        yes      yes      yes     
+ldmatrix m8n16 x4 FP4 -> b8x16                          -        yes      yes      -        yes      yes      yes     
+ldmatrix m8n16 x4 FP6 -> b8x16                          -        yes      yes      -        yes      yes      yes     
+ldmatrix m16n16 x2 trans FP4 -> b8x16                   -        yes      yes      -        yes      yes      yes     
+ldmatrix m8n16 x4 INT4 -> s8 (PTX 9.4)                  -        -        -        -        -        -        -       
+stmatrix x4 b16                                         yes      yes      yes      yes      yes      yes      yes     
+stmatrix m16n8 x4 b8                                    -        yes      yes      -        yes      yes      yes     
+ld.global v8.b32 (256-bit)                              -        yes      yes      yes      yes      yes      yes     
+st.global v8.b32 (256-bit)                              -        yes      yes      yes      yes      yes      yes     
+cvt f32->e2m1x2                                         -        yes      yes      -        yes      yes      yes     
+cvt e2m1x2->f16x2                                       -        yes      yes      -        yes      yes      yes     
+cvt e2m1x2->bf16x2                                      -        yes      yes      -        yes      yes      yes     
+cvt bf16x2->e2m1x2                                      -        yes      yes      -        yes      yes      yes     
+cvt f32->e4m3x2                                         yes      yes      yes      yes      yes      yes      yes     
+cvt bf16x2->e4m3x2                                      -        yes      yes      -        yes      yes      yes     
+cvt ue8m0x2->bf16x2                                     -        yes      yes      -        yes      yes      yes     
+cvt e4m3x2->bf16x2                                      -        yes      yes      -        yes      yes      yes     
+cvt bf16x2->ue8m0x2                                     -        yes      yes      -        yes      yes      yes     
+cvt e2m1x2->bf16x2 * ue8m0x2                            -        yes      yes      -        yes      yes      yes     
+cvt e4m3x2->bf16x2 * ue8m0x2                            -        yes      yes      -        yes      yes      yes     
+cvt f32->s2f6x2 (MXINT8)                                -        yes      yes      -        -        yes      yes     
+cvt s2f6x2->bf16x2 * ue8m0x2                            -        yes      yes      -        -        yes      yes     
+fma bf16x2                                              yes      yes      yes      yes      yes      yes      yes     
+fma f32 = bf16 * bf16 + f32                             -        yes      yes      yes      yes      yes      yes     
+add f32 = f32 + f16                                     -        yes      yes      yes      yes      yes      yes     
+add.sat u8x4                                            -        -        -        -        yes      yes      yes     
+fma f32x2 (packed FP32)                                 -        yes      yes      yes      yes      yes      yes     
+mma.sp bf16 k32                                         yes      yes      yes      yes      yes      yes      yes     
+mma.sp e4m3 k64                                         yes      yes      yes      yes      yes      yes      yes     
+mma.sp mxf8f6f4 k64                                     -        -        -        -        yes      yes      yes     
+mma.sp mxf4 k128                                        -        -        -        -        -        yes      yes     
+mma.sp mxf4nvf4 k128                                    -        -        -        -        -        yes      yes     
+atom.cas b128                                           yes      yes      yes      yes      yes      yes      yes     
+fence.proxy.async.shared::cta                           yes      yes      yes      yes      yes      yes      yes     
+fence release sync_restrict::shared::cta                yes      yes      yes      yes      yes      yes      yes     
+fence acquire sync_restrict::shared::cluster            yes      yes      yes      yes      yes      yes      yes     
+fence read-scoped release (PTX 9.4)                     -        -        -        -        -        -        -       
+fence.proxy.tensormap                                   yes      yes      yes      yes      yes      yes      yes     
+multimem reduction                                      yes      yes      yes      yes      yes      yes      yes     
+griddepcontrol                                          yes      yes      yes      yes      yes      yes      yes     
+
+# why sm_120a rejects
+wgmma bf16: Instruction 'wgmma.fence' not supported on .target 'sm_120a'
+tcgen05.fence: Instruction 'tcgen05.fence' not supported on .target 'sm_120a'
+tcgen05.alloc: Instruction 'tcgen05.alloc' not supported on .target 'sm_120a'
+tcgen05.mma f16: Instruction 'tcgen05.mma' not supported on .target 'sm_120a'
+redux.sync f32: Instruction 'redux.f32' not supported on .target 'sm_120a'
+tensor tile::scatter4: Feature '.tile::scatter4' not supported on .target 'sm_120a'
+tensormap.replace .alloc_small (PTX 9.5): Unknown modifier '.alloc_small'
+ldmatrix m8n16 x4 INT4 -> s8 (PTX 9.4): Unexpected instruction types specified for 'ldmatrix'
+fence read-scoped release (PTX 9.4): Unknown modifier '.sync_restrict::shared::cluster::read'

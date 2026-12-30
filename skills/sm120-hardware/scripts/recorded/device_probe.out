@@ -1,0 +1,17 @@
+# device_probe | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+SM clock 2467 MHz max, memory clock 14001 MHz, bus 512 bit, memory 33.67 GB, L2 100663296 B, FP32:FP64 64
+shared memory per CTA 49152 B, with opt-in 101376 B, per SM 102400 B; registers per CTA 65536, per SM 65536; threads per SM 1536, CTAs per SM 24
+static  101376 B, no opt-in: no error, 0 wrong words
+dynamic  49156 B, no opt-in: invalid argument
+dynamic 101376 B, opt-in: no error; launch: no error, 0 wrong words
+dynamic 101380 B, opt-in: invalid argument
+share     1024 B of dynamic shared memory per CTA: at most 24 CTAs resident on an SM
+share     7168 B of dynamic shared memory per CTA: at most 12 CTAs resident on an SM
+share    15360 B of dynamic shared memory per CTA: at most  6 CTAs resident on an SM
+share    24064 B of dynamic shared memory per CTA: at most  4 CTAs resident on an SM
+share    32256 B of dynamic shared memory per CTA: at most  3 CTAs resident on an SM
+share    50176 B of dynamic shared memory per CTA: at most  2 CTAs resident on an SM
+share    50688 B of dynamic shared memory per CTA: at most  1 CTAs resident on an SM
+share    65536 B of dynamic shared memory per CTA: at most  1 CTAs resident on an SM
+share   101376 B of dynamic shared memory per CTA: at most  1 CTAs resident on an SM
+largest cluster with 1 KB per CTA: 16 (no error)

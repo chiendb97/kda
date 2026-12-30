@@ -1,0 +1,12 @@
+# PTX of nvcc 13.2.51 raised to .version 9.5 and assembled by ptxas 13.5.79 (PTXAS=<ptxas> record.sh <folder> int4); the second RTX 5090 of the machine, same driver
+# int4 | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+check INT8 x INT8 through the s8 MMA: PASS, 0 wrong of 262144
+check INT8 x INT4 through the s8 MMA: PASS, 0 wrong of 262144
+check INT4 x INT8 through the s8 MMA: PASS, 0 wrong of 262144
+check INT4 x INT4 through the s8 MMA: PASS, 0 wrong of 262144
+load  ldmatrix.m8n16.x4 .s8.s4 (256 B of shared memory) cycles per ldmatrix per SM at 1/2/4/8/16 warps: 13.38  6.75  4.28  4.00  4.00   (512 B of registers each)
+load  ldmatrix.m8n8.x4 .b16 (512 B of shared memory) cycles per ldmatrix per SM at 1/2/4/8/16 warps: 13.25  6.62  4.53  4.00  4.00   (512 B of registers each)
+rate  INT8 x INT8, ldmatrix .b16, s8 MMA (k32)                      4.03 cycles per MMA per SM = 1016 MAC per clock
+rate  INT8 x INT4, B by ldmatrix .s8.s4, s8 MMA (k32)               4.03 cycles per MMA per SM = 1016 MAC per clock
+rate  INT4 x INT4, ldmatrix .s8.s4, s8 MMA (k32)                    4.03 cycles per MMA per SM = 1016 MAC per clock
+rate  INT4 x INT4, packed nibbles by ldmatrix .b16, u4 MMA (k64)   23.45 cycles per MMA per SM =  349 MAC per clock

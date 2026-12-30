@@ -1,0 +1,21 @@
+# cluster_copy | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+g2own      16 B: cycles per copy | try_wait      959 | try_wait 32 cycles      951 | test_wait     1004 |
+g2own    1024 B: cycles per copy | try_wait      988 | try_wait 32 cycles     1036 | test_wait     1186 |
+g2own   16384 B: cycles per copy | try_wait     1508 | try_wait 32 cycles     1560 | test_wait     1706 |
+g2clu      16 B: cycles per copy | try_wait     1068 | try_wait 32 cycles     1045 | test_wait     1097 |
+g2clu    1024 B: cycles per copy | try_wait     1097 | try_wait 32 cycles     1110 | test_wait     1278 |
+g2clu   16384 B: cycles per copy | try_wait     1617 | try_wait 32 cycles     1668 | test_wait     1799 |
+g2nbr      16 B: cycles per copy | try_wait     1579 | try_wait 32 cycles     1559 | test_wait     1541 |
+g2nbr    1024 B: cycles per copy | try_wait    13415 | try_wait 32 cycles    13408 | test_wait    13370 |
+g2nbr   16384 B: cycles per copy | try_wait   207779 | try_wait 32 cycles   207750 | test_wait   207720 |
+s2own      16 B: cycles per copy | try_wait      627 | try_wait 32 cycles      634 | test_wait      671 |
+s2own    1024 B: cycles per copy | try_wait     1086 | try_wait 32 cycles     1010 | test_wait     1130 |
+s2own   16384 B: cycles per copy | try_wait     8278 | try_wait 32 cycles     8224 | test_wait     8321 |
+s2nbr      16 B: cycles per copy | try_wait      843 | try_wait 32 cycles      848 | test_wait      814 |
+s2nbr    1024 B: cycles per copy | try_wait     1261 | try_wait 32 cycles     1293 | test_wait     1242 |
+s2nbr   16384 B: cycles per copy | try_wait     8471 | try_wait 32 cycles     8488 | test_wait     8448 |
+mcast      16 B: cycles per copy | try_wait     2240 | try_wait 32 cycles     2239 | test_wait     2439 |
+mcast    1024 B: cycles per copy | try_wait    62407 | try_wait 32 cycles    62405 | test_wait    62649 |
+mcast   16384 B: cycles per copy | try_wait   997201 | try_wait 32 cycles   997222 | test_wait   997413 |
+stasync     4 B: cycles per copy | try_wait      805 | try_wait 32 cycles      763 | test_wait      775 |
+SM clock 2972 MHz

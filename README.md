@@ -50,7 +50,7 @@ then launch the agent and benchmark its kernels on a GPU.
   [TileLang](runtimes/Dockerfile.tilelang) and [TIRx](runtimes/Dockerfile.tirx) have optional images.
   For SGLang kernels, use [`kda:sglang`](runtimes/Dockerfile.sglang).
 - **GPUs** · The built-in tasks target NVIDIA B200, GB200, B300 and GB300.
-  [Hopper skills](skills/README.md) cover H100 and H200.
+  [More skills](skills/README.md) cover H100 and H200, GeForce RTX 50 and RTX PRO Blackwell.
 - **[Execution backends](docs/backends.md)** · Docker, dedicated single-GPU containers,
   KCoral, Slurm and [native execution](docs/docker-free.md).
 

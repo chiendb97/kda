@@ -1,0 +1,13 @@
+# gather | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+rows of  64 B, gather4: 0.80 TB/s   check PASS (0 of 268435456 words wrong)
+rows of  64 B, bulk   : 0.30 TB/s   check PASS (0 of 268435456 words wrong)
+rows of  64 B, cpasync: 0.60 TB/s   check PASS (0 of 268435456 words wrong)
+rows of  64 B, tile   : 1.61 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 128 B, gather4: 1.53 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 128 B, bulk   : 0.59 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 128 B, cpasync: 0.60 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 128 B, tile   : 1.67 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 256 B, gather4: 1.66 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 256 B, bulk   : 1.10 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 256 B, cpasync: 0.60 TB/s   check PASS (0 of 268435456 words wrong)
+rows of 256 B, tile   : 1.68 TB/s   check PASS (0 of 268435456 words wrong)

@@ -1,0 +1,13 @@
+# w4a16_gemm | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+check  512 x 1024 x   512, A = identity: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 0.0e+00, cut tiles completed from the head 0, from the tail 0
+check 1024 x 1022 x  1024, A = identity: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 0.0e+00, cut tiles completed from the head 0, from the tail 0
+check  128 x 21760 x    64: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 1.2e-08, cut tiles completed from the head 0, from the tail 0
+check  384 x 7296 x   320: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 7.9e-08, cut tiles completed from the head 12, from the tail 0
+check   17 x   10 x    64: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 0.0e+00, cut tiles completed from the head 0, from the tail 0
+check    1 x 4098 x   576: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 0.0e+00, cut tiles completed from the head 0, from the tail 0
+check  300 x 1000 x   512: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 5.1e-08, cut tiles completed from the head 0, from the tail 0
+check  384 x  128 x 16384: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 1.1e-06, cut tiles completed from the head 0, from the tail 0
+check  256 x 16256 x   320: PASS, 0 wrong, 0 guards changed, runs equal, worst error / sum |a b| = 9.6e-08, cut tiles completed from the head 408, from the tail 0
+speed 2048 x 4096 x 4096, 170 CTAs, cut tiles: 0.2797 ms = 246 TFLOPS; busiest CTA 811891 cycles, 97.2 % of the MMA rate of all SMs
+speed 2048 x 4096 x 4096, 128 CTAs, whole tiles: 0.3683 ms = 187 TFLOPS; busiest CTA 1071753 cycles, 73.7 % of the MMA rate of all SMs
+speed 4096 x 4096 x 4096, 170 CTAs, cut tiles: 0.5623 ms = 244 TFLOPS; busiest CTA 1615290 cycles, 97.8 % of the MMA rate of all SMs

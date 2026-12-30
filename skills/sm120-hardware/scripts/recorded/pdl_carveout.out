@@ -1,0 +1,23 @@
+# pdl_carveout | NVIDIA GeForce RTX 5090 sm_120, 170 SMs | driver API 13020, runtime 13020
+pdl: A runs   10.3 us, B launched normally                                 : B starts   0.77 us [0.51, 0.77] after A's last write; stale reads 0
+pdl: A runs   10.3 us, B with PDL, A without launch_dependents             : B starts   0.51 us [0.26, 5.38] after A's last write; stale reads 0
+pdl: A runs   10.3 us, B with PDL, A calls launch_dependents at its start  : B starts   0.51 us [0.26, 0.77] after A's last write; stale reads 0
+pdl: A runs  103.4 us, B launched normally                                 : B starts   0.77 us [0.51, 0.77] after A's last write; stale reads 0
+pdl: A runs  103.4 us, B with PDL, A without launch_dependents             : B starts   0.51 us [0.26, 0.51] after A's last write; stale reads 0
+pdl: A runs  103.4 us, B with PDL, A calls launch_dependents at its start  : B starts   0.51 us [0.26, 0.51] after A's last write; stale reads 0
+carve: kernels alternate  1 KB and  1 KB of shared memory, preferred carveout none: gap end -> start 0.51 us [0.51, 0.77]
+carve: kernels alternate  1 KB and 98 KB of shared memory, preferred carveout none: gap end -> start 0.51 us [0.51, 0.77]
+carve: kernels alternate 98 KB and 98 KB of shared memory, preferred carveout none: gap end -> start 0.64 us [0.51, 0.77]
+carve: kernels alternate  1 KB and  1 KB of shared memory, preferred carveout 100%: gap end -> start 0.64 us [0.51, 0.77]
+carve: kernels alternate  1 KB and 98 KB of shared memory, preferred carveout 100%: gap end -> start 0.51 us [0.51, 0.77]
+carve: kernels alternate 98 KB and 98 KB of shared memory, preferred carveout 100%: gap end -> start 0.51 us [0.51, 0.77]
+l1:   1024 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 56  0% 112  7% 104  8% 104  15% 88  16% 88  31% 56  32% 56  63% 20  64% 20  100% 20
+l1:   7168 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 112  7% 112  8% 112  15% 104  16% 104  31% 88  32% 88  63% 20  64% 20  100% 20
+l1:   8192 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 104  7% 104  8% 104  15% 104  16% 88  31% 88  32% 56  63% 56  64% 20  100% 20
+l1:  15360 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 104  7% 104  8% 104  15% 104  16% 104  31% 88  32% 88  63% 56  64% 56  100% 20
+l1:  16384 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 88  7% 88  8% 88  15% 88  16% 88  31% 88  32% 56  63% 56  64% 20  100% 20
+l1:  31744 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 88  7% 88  8% 88  15% 88  16% 88  31% 88  32% 88  63% 56  64% 56  100% 20
+l1:  32768 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 56  7% 56  8% 56  15% 56  16% 56  31% 56  32% 56  63% 56  64% 20  100% 20
+l1:  64512 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 56  0% 56  7% 56  8% 56  15% 56  16% 56  31% 56  32% 56  63% 56  64% 56  100% 20
+l1:  65536 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 20  7% 20  8% 20  15% 20  16% 20  31% 20  32% 20  63% 20  64% 20  100% 20
+l1: 101376 B of dynamic shared memory; largest set held by L1, KB, by preferred carveout:  default 20  0% 20  7% 20  8% 20  15% 20  16% 20  31% 20  32% 20  63% 20  64% 20  100% 20
